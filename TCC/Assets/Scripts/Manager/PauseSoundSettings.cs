@@ -4,28 +4,15 @@ using UnityEngine.UI;
 
 public class PauseSoundSettings : MonoBehaviour
 {
-    private const string VolumeKey = "MasterVolume";
-
     [SerializeField] private Slider masterVolumeSlider;
     [SerializeField] private TMP_Text volumeValueText;
 
     [SerializeField] private Slider musicVolumeSlider, effectsVolumeSlider;
     [SerializeField] private TMP_Text musicValueText, effectsValueText;
 
-    private void Awake()
-    {
-        float savedVolume = Mathf.Clamp01(
-            PlayerPrefs.GetFloat(VolumeKey, 1f)
-        );
-
-        // Aplica o volume mesmo com o painel de som fechado.
-        AudioListener.volume = savedVolume;
-
-    }
-
     private void Start()
     {
-        float savedVolume = AudioListener.volume;
+        float savedVolume = AudioManager.MasterVolume;
         RecuperarControlesDoPainel();
 
         if (masterVolumeSlider == null || volumeValueText == null)
@@ -114,10 +101,8 @@ public class PauseSoundSettings : MonoBehaviour
     {
         value = Mathf.Clamp01(value);
 
-        AudioListener.volume = value;
+        AudioManager.SetMasterVolume(value);
         UpdateLabel(value);
-
-        PlayerPrefs.SetFloat(VolumeKey, value);
     }
 
     private void UpdateLabel(float value)

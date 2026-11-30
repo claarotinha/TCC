@@ -6,6 +6,24 @@ using UnityEngine.SceneManagement;
 public sealed partial class AudioManager : MonoBehaviour
 {
     private static AudioManager instance;
+    private const string MasterVolumeKey = "MasterVolume";
+    private CurraisAudioSettings audioSettings;
+
+    public static float MasterVolume => Mathf.Clamp01(PlayerPrefs.GetFloat(MasterVolumeKey, 1f));
+
+    public static void SetMasterVolume(float value)
+    {
+        PlayerPrefs.SetFloat(MasterVolumeKey, Mathf.Clamp01(value));
+        if (instance != null) instance.ApplyMasterVolume();
+    }
+
+    private void ApplyMasterVolume()
+    {
+        float projectVolume = audioSettings != null ? audioSettings.VolumeGeralDoJogo : 1f;
+        float volume = Mathf.Clamp01(projectVolume) * MasterVolume;
+        if (!Mathf.Approximately(AudioListener.volume, volume))
+            AudioListener.volume = volume;
+    }
 
     [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.BeforeSceneLoad)]
     private static void Bootstrap()
@@ -24,7 +42,8 @@ public sealed partial class AudioManager : MonoBehaviour
 
         instance = this;
         DontDestroyOnLoad(gameObject);
-        AudioListener.volume = Mathf.Clamp01(PlayerPrefs.GetFloat("MasterVolume", 1f));
+        audioSettings = Resources.Load<CurraisAudioSettings>("CurraisAudioSettings");
+        ApplyMasterVolume();
         InitializeMusic();
         InitializeEffects();
         radio = gameObject.AddComponent<AudioSource>();
@@ -42,6 +61,7 @@ public sealed partial class AudioManager : MonoBehaviour
 
     private void Update()
     {
+        ApplyMasterVolume();
         UpdateMusic();
         UpdateEffects();
     }

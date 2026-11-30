@@ -41,7 +41,7 @@ public class PauseManager : MonoBehaviour
 
         // Valores iniciais
         if (masterVolumeSlider != null)
-            masterVolumeSlider.value = AudioListener.volume;
+            masterVolumeSlider.SetValueWithoutNotify(AudioManager.MasterVolume);
 
         if (musicVolumeSlider != null)
             musicVolumeSlider.value = 1f;
@@ -161,7 +161,7 @@ public class PauseManager : MonoBehaviour
 
     public void SetMasterVolume(float value)
     {
-        AudioListener.volume = value;
+        AudioManager.SetMasterVolume(value);
     }
 
     public void SetMusicVolume(float value)
