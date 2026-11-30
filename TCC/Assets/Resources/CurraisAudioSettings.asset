@@ -1137,7 +1137,7 @@ MonoBehaviour:
     - som: voz
       volume: 1
   - cena: Estrada
-    trilhaPrincipal: 0.3
+    trilhaPrincipal: 0.2
     radio: 1
     volumeDosEfeitos: 1
     trilhasEspeciais:
@@ -1250,9 +1250,9 @@ MonoBehaviour:
     - som: captura
       volume: 1
     - som: funeral
-      volume: 1
+      volume: 0.5
     - som: negacao
-      volume: 1
+      volume: 0.5
     efeitos:
     - som: abrirBau
       volume: 1
@@ -1283,7 +1283,7 @@ MonoBehaviour:
     - som: chave
       volume: 1
     - som: choro
-      volume: 1
+      volume: 0
     - som: clique
       volume: 1
     - som: comer
@@ -1327,15 +1327,15 @@ MonoBehaviour:
     - som: lavagem
       volume: 1
     - som: murmuro
-      volume: 1
+      volume: 0.5
     - som: passaro
       volume: 1
     - som: passos
       volume: 1
     - som: porco
-      volume: 1
+      volume: 0
     - som: porco2
-      volume: 1
+      volume: 0.44
     - som: porta
       volume: 1
     - som: senha
@@ -1343,9 +1343,9 @@ MonoBehaviour:
     - som: sino
       volume: 1
     - som: tosse
-      volume: 1
+      volume: 0.5
     - som: tosseMulher
-      volume: 1
+      volume: 0
     - som: vento
       volume: 1
     - som: voz
