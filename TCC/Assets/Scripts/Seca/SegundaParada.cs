@@ -336,6 +336,7 @@ public partial class SegundaParada : MonoBehaviour
             dialogoTerceiraConcluido && !aguaTerceiraConcluida;
         if (id == "plantaMedicinal") return TerceiraEmAndamento() && JanelaQuebrada && !curativoAplicado && !plantaColetada;
         if (id == "mulherRetirante" || id == "meninoRetirante" || id == "pessoaDeitada") return TerceiraEmAndamento();
+        if (id == "arvoreAcampamento") return AcampamentoEmAndamento() && introAcampamentoConcluida && !noiteEmAndamento;
         if (id == "fogueira") return AcampamentoEmAndamento() && introAcampamentoConcluida && !noiteEmAndamento;
         if (id.StartsWith("materialAcampamento"))
         {
@@ -779,6 +780,12 @@ public partial class SegundaParada : MonoBehaviour
         bool materialAcampamento = alvo.StartsWith("materialAcampamento");
         if (materialAcampamento ? !MaterialAoAlcance(alvo) :
             Vector2.Distance(mari.transform.position, Posicao(alvo)) > 5f) return;
+        if (alvo == "arvoreAcampamento")
+        {
+            AudioManager.PlayItem("clique", 0.22f);
+            Falar(new[] { "Zefinha (em pensamento)" }, new[] { "Debaixo do juazeiro dá pra descansar." }, null);
+            return;
+        }
         if (alvo == "fogueira") { InteragirAcampamento(); return; }
         if (alvo.StartsWith("materialAcampamento"))
         {

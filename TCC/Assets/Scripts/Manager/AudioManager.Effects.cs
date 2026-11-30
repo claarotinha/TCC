@@ -7,7 +7,7 @@ using UnityEngine.UI;
 public sealed partial class AudioManager
 {
     private CurraisEffectsCatalog effectsCatalog;
-    private AudioSource oneShots, sceneOneShots, ambience, footsteps;
+    private AudioSource oneShots, sceneOneShots, ambience, footsteps, typing;
     private string ambienceName;
     private string footstepsName;
     private float lastItemSoundTime = -1f;
@@ -66,6 +66,10 @@ public sealed partial class AudioManager
         footsteps = gameObject.AddComponent<AudioSource>();
         footsteps.playOnAwake = false;
         footsteps.loop = true;
+        typing = gameObject.AddComponent<AudioSource>();
+        typing.playOnAwake = false;
+        typing.loop = true;
+        if (effectsCatalog != null) typing.clip = effectsCatalog.giz;
         if (effectsCatalog == null)
             Debug.LogError("CURRAIS: catálogo de efeitos ausente em Assets/Resources.");
     }
@@ -73,10 +77,10 @@ public sealed partial class AudioManager
     private void ChangeAmbience(Scene scene)
     {
         sceneOneShots.Stop();
+        StopTyping();
         StopAmbience();
         SetFootsteps(false, false);
-        if (scene.name == "Currais") PlayAmbience("murmuro");
-        else if (scene.name == "Estrada" || scene.name == "Cutscene")
+        if (scene.name == "Cutscene")
             PlayAmbience("vento");
         else if (scene.name == "CaminhoParaCasa") PlayAmbience("criancaCidade");
     }
@@ -120,6 +124,18 @@ public sealed partial class AudioManager
         Play(name, gain);
     }
 
+    public static void PlayTyping()
+    {
+        if (instance == null || instance.typing.clip == null) return;
+        instance.typing.volume = 0.24f * AudioVolumeChannel.EffectsVolume * instance.EffectVolume("giz");
+        if (!instance.typing.isPlaying) instance.typing.Play();
+    }
+
+    public static void StopTyping()
+    {
+        if (instance != null) instance.typing.Stop();
+    }
+
     public static void PlayAmbience(string name, AudioClip fallback = null)
     {
         if (instance == null || instance.effectsCatalog == null) return;
@@ -142,6 +158,8 @@ public sealed partial class AudioManager
     private void UpdateEffects()
     {
         sceneOneShots.volume = oneShots.volume = AudioVolumeChannel.EffectsVolume;
+        if (typing.isPlaying)
+            typing.volume = 0.24f * AudioVolumeChannel.EffectsVolume * EffectVolume("giz");
         if (footsteps.isPlaying)
             footsteps.volume = 0.28f * AudioVolumeChannel.EffectsVolume * EffectVolume(footstepsName);
         if (ambience != null && ambience.isPlaying)

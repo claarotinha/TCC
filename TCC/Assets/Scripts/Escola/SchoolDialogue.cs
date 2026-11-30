@@ -39,7 +39,7 @@ public class SchoolDialogue : MonoBehaviour
 
     IEnumerator PlaySchoolScene()
     {
-        // O sinal toca na entrada; a conversa começa logo, sem esperar o áudio inteiro.
+        yield return new WaitForSeconds(4f);
         AudioManager.Play("sino", 0.5f, alarmSound != null ? alarmSound.clip : null);
 
         yield return new WaitForSeconds(0.6f);

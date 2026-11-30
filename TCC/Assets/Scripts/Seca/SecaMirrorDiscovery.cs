@@ -24,6 +24,7 @@ public class SecaMirrorDiscovery : MonoBehaviour
     public bool Discovered { get; private set; }
 
     private ExamineObject examineObject;
+    private bool mirrorAudioActive;
 
     private void Awake()
     {
@@ -39,7 +40,8 @@ public class SecaMirrorDiscovery : MonoBehaviour
 
     private void OnMirrorOpened()
     {
-        AudioManager.Play("espelho", 0.6f);
+        AudioManager.PlayMoment("espelho");
+        mirrorAudioActive = true;
         if (reflectionImage != null)
         {
             SetReflectionVisible(true);
@@ -56,17 +58,22 @@ public class SecaMirrorDiscovery : MonoBehaviour
 
     private void LateUpdate()
     {
-        if (reflectionImage == null || !reflectionImage.gameObject.activeSelf) return;
-        bool mirrorOpen = examineObject.examinePanel != null &&
-            examineObject.examinePanel.activeInHierarchy && examineObject.examineText != null &&
-            (examineObject.examineText.text == discoveryMessage ||
-             examineObject.examineText.text == repeatMessage);
-        if (!mirrorOpen) SetReflectionVisible(false);
+        if (!mirrorAudioActive || examineObject.PanelIsOpen) return;
+        StopMirrorAudio();
+        if (reflectionImage != null && reflectionImage.gameObject.activeSelf) SetReflectionVisible(false);
     }
 
     private void OnDisable()
     {
-        if (reflectionImage != null) SetReflectionVisible(false);
+        StopMirrorAudio();
+        SetReflectionVisible(false);
+    }
+
+    private void StopMirrorAudio()
+    {
+        if (!mirrorAudioActive) return;
+        mirrorAudioActive = false;
+        AudioManager.StopMoment("espelho");
     }
 
     private void SetReflectionVisible(bool visible)

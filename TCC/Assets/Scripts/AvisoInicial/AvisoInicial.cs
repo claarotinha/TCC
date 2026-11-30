@@ -70,13 +70,13 @@ public class AvisoInicial : MonoBehaviour
             orientacoes.gameObject.SetActive(false);
         }
 
-        AudioManager.PlayAmbience("giz");
+        AudioManager.PlayTyping();
         foreach (char letra in mensagem)
         {
             textoAviso.text += letra;
             yield return WaitUnpaused(Mathf.Max(0f, tempoEntreLetras));
         }
-        AudioManager.StopAmbience("giz");
+        AudioManager.StopTyping();
         yield return WaitUnpaused(Mathf.Max(0f, tempoDepoisDoTexto));
         SceneManager.LoadScene("Escola");
     }
@@ -94,7 +94,7 @@ public class AvisoInicial : MonoBehaviour
         orientacoes.alpha = para;
     }
 
-    private void OnDisable() => AudioManager.StopAmbience("giz");
+    private void OnDisable() => AudioManager.StopTyping();
 
     private IEnumerator WaitUnpaused(float seconds)
     {

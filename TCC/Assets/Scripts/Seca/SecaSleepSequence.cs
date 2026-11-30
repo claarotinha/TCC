@@ -60,11 +60,16 @@ public class SecaSleepSequence : MonoBehaviour
             if (locationText != null)
             {
                 // Usa a mensagem editada na Hierarchy, sem depender do mesh estar pronto.
-                for (int i = 1; i <= mensagem.Length; i++)
+                AudioManager.PlayTyping();
+                try
                 {
-                    yield return WaitUnpaused(typingInterval);
-                    locationText.text = mensagem.Substring(0, i);
+                    for (int i = 1; i <= mensagem.Length; i++)
+                    {
+                        yield return WaitUnpaused(typingInterval);
+                        locationText.text = mensagem.Substring(0, i);
+                    }
                 }
+                finally { AudioManager.StopTyping(); }
             }
             yield return WaitUnpaused(locationCardDuration);
             locationCard.SetActive(false);

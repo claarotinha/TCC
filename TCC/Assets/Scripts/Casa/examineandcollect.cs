@@ -185,6 +185,7 @@ public class CollectableExamine : MonoBehaviour
 
     public void ShowPanel()
     {
+        if (gameObject.scene.name == "Estrada") AudioManager.PlayItem("clique", 0.22f);
         examined = true;
         currentObject = this;
         if (examinePanel != null)

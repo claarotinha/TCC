@@ -73,11 +73,13 @@ public class ItemDiscovery : MonoBehaviour
             return false;
         }
 
-        return prompt.Show(item, () =>
+        bool opened = prompt.Show(item, () =>
         {
             GameProgress.Instance?.MarkObjectCollected(progressId);
             Destroy(gameObject);
         }, alreadyExamined: directConfirmation || (examine != null && inspected));
+        if (opened && gameObject.scene.name == "Estrada") AudioManager.PlayItem("clique", 0.22f);
+        return opened;
     }
 }
 

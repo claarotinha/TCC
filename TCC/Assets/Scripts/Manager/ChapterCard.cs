@@ -93,11 +93,17 @@ public class ChapterCard : MonoBehaviour
     {
         text.ForceMeshUpdate(true);
         int count = text.textInfo.characterCount;
-        for (int i = 1; i <= count; i++)
+        if (count == 0) yield break;
+        AudioManager.PlayTyping();
+        try
         {
-            yield return Wait(typingInterval);
-            text.maxVisibleCharacters = i;
+            for (int i = 1; i <= count; i++)
+            {
+                yield return Wait(typingInterval);
+                text.maxVisibleCharacters = i;
+            }
         }
+        finally { AudioManager.StopTyping(); }
     }
 
     private IEnumerator Wait(float seconds)
@@ -125,6 +131,7 @@ public class ChapterCard : MonoBehaviour
     private void Release()
     {
         if (active != this) return;
+        AudioManager.StopTyping();
         Time.timeScale = previousTimeScale;
         active = null;
         IsShowing = false;

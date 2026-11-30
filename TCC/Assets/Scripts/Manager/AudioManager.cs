@@ -11,7 +11,7 @@ public sealed partial class AudioManager : MonoBehaviour
     private CurraisAudioSettings.VolumePorCena sceneVolume;
 
     private float BackgroundVolume => backgroundGain * AudioVolumeChannel.MusicVolume * (sceneVolume?.trilhaPrincipal ?? 1f);
-    private float RadioVolume => 0.65f * AudioVolumeChannel.MusicVolume * (sceneVolume?.radio ?? 1f);
+    private float RadioVolume => 0.18f * AudioVolumeChannel.MusicVolume * (sceneVolume?.radio ?? 1f);
     private float MomentVolume => momentGain * AudioVolumeChannel.MusicVolume * (sceneVolume?.VolumeTrilhaEspecial(activeMoment) ?? 1f);
     private float EffectVolume(string name) => sceneVolume?.VolumeEfeito(name) ?? 1f;
 
@@ -73,7 +73,10 @@ public sealed partial class AudioManager : MonoBehaviour
     }
 
     private CurraisMusicCatalog musicCatalog;
-    private AudioSource background, moment, radio;
+    private AudioSource background, moment, radio, introTail;
+    private Coroutine introHandoff;
+    private Coroutine momentFade;
+    private float momentBlend;
 
     public static bool RadioPlaying => instance != null && instance.radio.isPlaying;
 
@@ -106,7 +109,8 @@ public sealed partial class AudioManager : MonoBehaviour
         musicCatalog = Resources.Load<CurraisMusicCatalog>("CurraisMusicCatalog");
         background = gameObject.AddComponent<AudioSource>();
         moment = gameObject.AddComponent<AudioSource>();
-        foreach (var source in new[] { background, moment })
+        introTail = gameObject.AddComponent<AudioSource>();
+        foreach (var source in new[] { background, moment, introTail })
         {
             source.playOnAwake = false;
             source.loop = true;
@@ -120,6 +124,11 @@ public sealed partial class AudioManager : MonoBehaviour
     private void OnSceneLoaded(Scene scene, LoadSceneMode mode)
     {
         if (mode == LoadSceneMode.Additive) return;
+        bool keepCapture = scene.name == "Currais" && activeMoment == "captura" && moment.isPlaying;
+        float previousBackgroundVolume = background.volume;
+        if (introHandoff != null) StopCoroutine(introHandoff);
+        introHandoff = null;
+        introTail.Stop();
         if (sleepFade != null) StopCoroutine(sleepFade);
         sleepFade = null;
         sleepGain = 1f;
@@ -128,14 +137,33 @@ public sealed partial class AudioManager : MonoBehaviour
         ChangeAmbience(scene);
         radio.Stop();
         radio.clip = null;
-        activeMoment = null;
-        moment.Stop();
-        moment.clip = null;
+        if (momentFade != null) StopCoroutine(momentFade);
+        momentFade = null;
+        if (!keepCapture)
+        {
+            activeMoment = null;
+            moment.Stop();
+            moment.clip = null;
+            momentBlend = 0f;
+        }
         if (musicCatalog == null) return;
         AudioClip desired = SceneTrack(scene.name);
-        if (activeScene == "MenuPrincipal" || activeScene == "AvisoInicial" || activeScene == "Seca")
+        if (activeScene == "Currais" || activeScene == "AvisoInicial" || activeScene == "Seca")
         {
-            SetBackgroundImmediately(desired);
+            SetBackgroundImmediately(null);
+            return;
+        }
+        if (activeScene == "MenuPrincipal")
+        {
+            if (IntroSecondsRemaining > 0d)
+            {
+                AudioSource outgoing = background;
+                background = introTail;
+                introTail = outgoing;
+                SetBackgroundImmediately(desired);
+                introHandoff = StartCoroutine(FadeIntroToMenu(previousBackgroundVolume));
+            }
+            else SetBackgroundImmediately(desired);
             return;
         }
         if (transition != null && desired == nextTrack) return;
@@ -196,6 +224,38 @@ public sealed partial class AudioManager : MonoBehaviour
         }
     }
 
+    public const float MenuHandoffSeconds = 0.65f;
+
+    private IEnumerator FadeIntroToMenu(float introVolume)
+    {
+        float duration = Mathf.Min(MenuHandoffSeconds,
+            (introTail.clip.samples - introTail.timeSamples) / (float)introTail.clip.frequency);
+        background.volume = 0f;
+        for (float elapsed = 0f; elapsed < duration; elapsed += Time.unscaledDeltaTime)
+        {
+            float blend = elapsed / duration;
+            introTail.volume = introVolume * (1f - blend);
+            background.volume = BackgroundVolume * blend;
+            yield return null;
+        }
+        introTail.Stop();
+        background.volume = BackgroundVolume;
+        introHandoff = null;
+    }
+
+    public static void EndCurraisCapture()
+    {
+        if (instance == null || instance.activeScene != "Currais" || instance.musicCatalog == null) return;
+        StopMoment("captura");
+        AudioClip clip = instance.musicCatalog.currais;
+        if (clip != null && instance.nextTrack != clip)
+        {
+            instance.nextTrack = clip;
+            instance.transition = instance.StartCoroutine(instance.ChangeBackground(clip));
+        }
+        PlayAmbience("murmuro");
+    }
+
     private void SetBackgroundImmediately(AudioClip clip, bool loop = true)
     {
         if (transition != null) StopCoroutine(transition);
@@ -218,7 +278,6 @@ public sealed partial class AudioManager : MonoBehaviour
             case "MenuPrincipal": return musicCatalog.menu;
             case "CaminhoParaCasa": case "Casa_Manha": case "Quartinho": return musicCatalog.antesB;
             case "Estrada": return musicCatalog.estrada;
-            case "Currais": return musicCatalog.currais;
             case "epilogo": return null; // O final é decidido pelo EpilogoSceneController.
             default: return null;
         }
@@ -239,10 +298,10 @@ public sealed partial class AudioManager : MonoBehaviour
         if (next != null) background.Play();
         for (float t = 0; t < fadeInSeconds; t += Time.unscaledDeltaTime)
         {
-            background.volume = Mathf.Lerp(0f, BackgroundVolume * sleepGain, t / fadeInSeconds);
+            background.volume = Mathf.Lerp(0f, BackgroundVolume * sleepGain * BackgroundMix, t / fadeInSeconds);
             yield return null;
         }
-        background.volume = BackgroundVolume;
+        background.volume = BackgroundVolume * sleepGain * BackgroundMix;
         transition = null;
     }
 
@@ -252,13 +311,25 @@ public sealed partial class AudioManager : MonoBehaviour
             instance.sleepGain = Mathf.Clamp01(gain);
     }
 
+    private float BackgroundMix
+    {
+        get
+        {
+            if (activeMoment == "fogueira" || activeMoment == "espelho" || activeMoment == "captura")
+                return 1f - momentBlend;
+            return moment.isPlaying || RadioPlaying ? 0.22f : 1f;
+        }
+    }
+
     private void UpdateMusic()
     {
         radio.volume = RadioVolume * sleepGain;
-        if (background != null && transition == null)
-            background.volume = BackgroundVolume * sleepGain * (moment.isPlaying || RadioPlaying ? 0.22f : 1f);
+        if (background != null && transition == null && introHandoff == null)
+            background.volume = BackgroundVolume * sleepGain * BackgroundMix;
         if (moment != null && moment.isPlaying)
-            moment.volume = MomentVolume;
+            moment.volume = activeMoment == "espelho"
+                ? AudioVolumeChannel.EffectsVolume * EffectVolume("espelho")
+                : MomentVolume * momentBlend;
     }
 
     public static void PlayMoment(string name)
@@ -270,9 +341,33 @@ public sealed partial class AudioManager : MonoBehaviour
     public static void StopMoment(string name)
     {
         if (instance == null || instance.activeMoment != name) return;
-        instance.activeMoment = null;
-        instance.moment.Stop();
-        instance.moment.clip = null;
+        if (name == "fogueira")
+        {
+            if (instance.momentFade != null) instance.StopCoroutine(instance.momentFade);
+            instance.momentFade = instance.StartCoroutine(instance.FadeOutCampfire());
+            return;
+        }
+        instance.ClearMoment();
+    }
+
+    private IEnumerator FadeOutCampfire()
+    {
+        const float duration = 1.5f;
+        for (float elapsed = 0f; elapsed < duration; elapsed += Time.unscaledDeltaTime)
+        {
+            momentBlend = 1f - elapsed / duration;
+            yield return null;
+        }
+        momentFade = null;
+        ClearMoment();
+    }
+
+    private void ClearMoment()
+    {
+        activeMoment = null;
+        moment.Stop();
+        moment.clip = null;
+        momentBlend = 0f;
     }
 
     public static void PlayEnding(bool carta)
@@ -286,6 +381,7 @@ public sealed partial class AudioManager : MonoBehaviour
         AudioClip clip = null;
         switch (name)
         {
+            case "espelho": clip = effectsCatalog != null ? effectsCatalog.espelho : null; break;
             case "fogueira": clip = musicCatalog.fogueira; break;
             case "captura": clip = musicCatalog.captura; break;
             case "funeral": clip = musicCatalog.funeral; break;
@@ -295,10 +391,15 @@ public sealed partial class AudioManager : MonoBehaviour
         }
         if (clip == null) { Debug.LogWarning("CURRAIS: musica nao configurada: " + name); return; }
         if (activeMoment == name && moment.isPlaying) return;
+        if (momentFade != null) StopCoroutine(momentFade);
+        momentFade = null;
         activeMoment = name;
+        momentBlend = 1f;
         moment.Stop();
         moment.clip = clip;
-        moment.volume = MomentVolume;
+        moment.volume = name == "espelho"
+            ? AudioVolumeChannel.EffectsVolume * EffectVolume("espelho")
+            : MomentVolume;
         moment.Play();
     }
 }

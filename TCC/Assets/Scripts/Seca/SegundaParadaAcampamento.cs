@@ -219,6 +219,7 @@ public partial class SegundaParada
                 "Zefinha, vá junto de tua irmã procurar uns galhos secos e folhas secas, vamo montar uma fogueira debaixo daquele juazeiro."
             }, () => StartCoroutine(MontarAcampamento()));
         else if (refeicaoPreparada) IniciarNoiteAcampamento();
+        else if (fogueiraPreparada) AudioManager.PlayMoment("fogueira");
     }
 
     private IEnumerator MontarAcampamento()
@@ -325,6 +326,7 @@ public partial class SegundaParada
             }
             else if (!ConsumirItensAcampamento(galhosSecos, folhasSecas)) return false;
             fogueiraPreparada = true; faseAcampamento = FaseAcampamento.Refeicao;
+            AudioManager.PlayMoment("fogueira");
             AtualizarMateriaisAcampamento(); SalvarAcampamento();
         }
         if (!pedidoAlecrimConcluido || !Possui(galhosAlecrim))
@@ -431,6 +433,7 @@ public partial class SegundaParada
             else MostrarImagemNoite(quadrosIrmasAcordadas);
         }
         EnquadrarNoite();
+        AudioManager.PlayMoment("fogueira");
         yield return EscurecerAcampamento(0f); RestaurarFadeAcampamento();
         if (!conversaFogueiraConcluida)
         {
@@ -481,7 +484,6 @@ public partial class SegundaParada
 
     private void RetomarConversaIrmas()
     {
-        AudioManager.PlayMoment("fogueira");
         if (primeiraEscolhaNoturna == 0)
             Falar(new[] { "Mariquinha" }, new[] { "Zefinha… Tu tá acordada?" }, () => MostrarEscolhaNoturna(false));
         else ContinuarPrimeiraEscolhaNoturna();

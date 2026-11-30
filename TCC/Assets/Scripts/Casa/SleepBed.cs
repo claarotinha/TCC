@@ -127,6 +127,7 @@ public class SleepBed : MonoBehaviour
 
     private void OpenConfirmation()
     {
+        AudioManager.PlayItem("clique", 0.22f);
         current = this;
 
         questionText.text = CanSleep

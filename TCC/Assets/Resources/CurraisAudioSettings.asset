@@ -653,7 +653,7 @@ MonoBehaviour:
     - som: bola
       volume: 1
     - som: botao
-      volume: 1
+      volume: 0.5
     - som: cadeado
       volume: 1
     - som: caixa
@@ -663,17 +663,17 @@ MonoBehaviour:
     - som: choro
       volume: 1
     - som: clique
-      volume: 1
+      volume: 0.5
     - som: comer
       volume: 1
     - som: corrida
       volume: 1
     - som: criancaCidade
-      volume: 0
+      volume: 0.5
     - som: criancas
       volume: 1
     - som: criancasBrincando
-      volume: 1
+      volume: 0.5
     - som: erroCombinacao
       volume: 1
     - som: escrita
@@ -1247,6 +1247,8 @@ MonoBehaviour:
     radio: 1
     volumeDosEfeitos: 1
     trilhasEspeciais:
+    - som: captura
+      volume: 1
     - som: funeral
       volume: 1
     - som: negacao

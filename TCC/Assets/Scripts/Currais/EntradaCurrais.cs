@@ -189,6 +189,7 @@ public partial class EntradaCurrais : MonoBehaviour
         pronto = true;
         if (testeRecusa)
         {
+            AudioManager.EndCurraisCapture();
             MostrarAbrigo();
             AtualizarEstadoBusca();
             PosicionarInicioTesteRecusa();
@@ -197,6 +198,7 @@ public partial class EntradaCurrais : MonoBehaviour
         }
         if (testePatio)
         {
+            AudioManager.EndCurraisCapture();
             MostrarAbrigo();
             AtualizarEstadoBusca();
             PosicionarInicioTestePatio();
@@ -205,6 +207,7 @@ public partial class EntradaCurrais : MonoBehaviour
             yield break;
         }
         int etapa = Mathf.Clamp(Dados.curraisEtapaEntrada, 0, 4);
+        if (etapa != 0) AudioManager.EndCurraisCapture();
         if (fundoPretoSeparacao != null) fundoPretoSeparacao.SetActive(etapa == 0 && Dados.curraisSeparacaoFundoPreto);
         Dados.curraisEtapaEntrada = etapa;
         if (etapa == 0) Iniciar(Separar());
@@ -685,6 +688,7 @@ public partial class EntradaCurrais : MonoBehaviour
         rua.SetActive(true); campo.SetActive(false);
         luzia.SetActive(true); lacoChao.SetActive(false); lacoPanela.SetActive(false);
         CorFade(1f);
+        AudioManager.PlayMoment("captura");
         MostrarQuadroEntrada(0);
         yield return Escurecer(0f);
         yield return Dizer(chegadaAlegreFamilia);
@@ -715,6 +719,7 @@ public partial class EntradaCurrais : MonoBehaviour
         yield return Dizer(depoisSeparacao);
         yield return Escurecer(1f);
         fundoPretoSeparacao.SetActive(false);
+        AudioManager.EndCurraisCapture();
         yield return ChapterCard.Show("josefa-06");
         Dados.curraisEtapaEntrada = 2;
         Dados.curraisSeparacaoFundoPreto = false;
