@@ -51,6 +51,7 @@ public class SecaTableVisual : MonoBehaviour
 
     private void Awake()
     {
+        if (cabaca == null) cabaca = Resources.Load<ItemData>("ItemCantil");
         table = GetComponent<SpriteRenderer>();
         if (mealDialogue != null)
         {

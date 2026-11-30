@@ -15,6 +15,17 @@ public class ItemDiscovery : MonoBehaviour
 
     private void Awake()
     {
+        if (item == null && gameObject.scene.name == "Seca" && transform.parent != null)
+        {
+            string resource = transform.parent.name switch
+            {
+                "Cabaça na mesa" => "ItemCantil",
+                "Facão no armário" => "ItemFacao",
+                "Pano no quarto" => "ItemPano",
+                _ => null
+            };
+            if (resource != null) item = Resources.Load<ItemData>(resource);
+        }
         itemCollider = GetComponent<Collider2D>();
         examine = GetComponent<ExamineObject>();
         if (examine != null) examine.enabled = false;

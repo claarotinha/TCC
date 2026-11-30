@@ -15,6 +15,7 @@ public class SecaCabinetItem : MonoBehaviour
 
     private void Awake()
     {
+        if (item == null) item = Resources.Load<ItemData>("ItemFacao");
         cabinetCollider = GetComponent<Collider2D>();
         examine = GetComponent<ExamineObject>();
         examine.Opened += Open;

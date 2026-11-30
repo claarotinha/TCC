@@ -67,7 +67,7 @@ public class SecaPreparationTracker : MonoBehaviour
 
         if (!ItemsAreValid())
         {
-            ReportConfigurationError("faltam a cabaça vazia, o facão ou o pano no catálogo de itens.");
+            ReportConfigurationError("não foi possível carregar a cabaça vazia, o facão e o pano de Assets/Resources.");
             return;
         }
 
@@ -93,19 +93,12 @@ public class SecaPreparationTracker : MonoBehaviour
 
     private void RestorePreparationItems()
     {
-        InventorySaveCatalog catalog =
-            Resources.Load<InventorySaveCatalog>("InventorySaveCatalog");
-        if (catalog == null)
-            return;
-
-        // Identificadores estáveis dos mesmos assets usados pelos coletáveis.
-        // Não cria cópias de ItemData, pois o inventário compara suas referências.
-        if (catalog.TryGetItem("f0c6e92250400ab42871c53f7ebf8161", out ItemData cabaca) &&
-            catalog.TryGetItem("479344094161c0740a7c1d933ed41f9b", out ItemData facao) &&
-            catalog.TryGetItem("290faf3e464dc4c4f97c0f50675e5395", out ItemData pano))
+        requiredItems = new[]
         {
-            requiredItems = new[] { cabaca, facao, pano };
-        }
+            Resources.Load<ItemData>("ItemCantil"),
+            Resources.Load<ItemData>("ItemFacao"),
+            Resources.Load<ItemData>("ItemPano")
+        };
     }
 
     private void ReportConfigurationError(string detail)
