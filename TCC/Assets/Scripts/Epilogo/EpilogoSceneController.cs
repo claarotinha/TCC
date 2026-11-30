@@ -33,7 +33,7 @@ public class EpilogoSceneController : MonoBehaviour
     [SerializeField] private Fala[] falasDespertar;
     [SerializeField] private Fala[] falasCozinha;
     [SerializeField] private Fala[] cartelasPesquisa;
-    [SerializeField] private Fala passagemSemanas;
+    [SerializeField] private TMP_Text passagemSemanas;
     [SerializeField] private Image imagemPesquisa;
     [SerializeField] private Sprite[] imagensPesquisa;
     [SerializeField] private UnityEvent aoEncontrarCarta = new UnityEvent();
@@ -47,7 +47,7 @@ public class EpilogoSceneController : MonoBehaviour
     [SerializeField] private Fala gestoZefinha;
     [SerializeField] private Fala gestoFinal;
     [SerializeField] private Fala[] depoisDaCarta;
-    [SerializeField] private Fala[] encerramentoCarta;
+    [SerializeField] private TMP_Text[] encerramentoCarta;
     [SerializeField, TextArea(4, 12)] private string[] paginasCarta;
     [SerializeField] private GameObject painelCarta;
     [SerializeField] private TMP_Text textoCarta;
@@ -66,7 +66,7 @@ public class EpilogoSceneController : MonoBehaviour
     [Header("Etapa 4 - sem notícias")]
     [SerializeField] private Fala[] conversaSemNoticias;
     [SerializeField] private Fala[] quartoSemNoticias;
-    [SerializeField] private Fala[] encerramentoSemNoticias;
+    [SerializeField] private TMP_Text[] encerramentoSemNoticias;
     [SerializeField] private UnityEvent aoConcluirFinalSemNoticias = new UnityEvent();
     public bool FinalSemNoticiasConcluido { get; private set; }
 
@@ -157,7 +157,7 @@ public class EpilogoSceneController : MonoBehaviour
             imagemPesquisa.gameObject.SetActive(false);
             yield return FadePara(1f);
             fadeImage.transform.SetAsFirstSibling();
-            yield return Dizer(passagemSemanas);
+            yield return MostrarMensagensFinais(new[] { passagemSemanas });
             FecharDialogo();
             fadeImage.transform.SetAsLastSibling();
             yield return FadePara(0f);
@@ -521,17 +521,21 @@ public class EpilogoSceneController : MonoBehaviour
         imagemPesquisa.color = cor;
     }
 
-    private IEnumerator MostrarMensagensFinais(Fala[] mensagens)
+    private IEnumerator MostrarMensagensFinais(TMP_Text[] mensagens)
     {
         FecharDialogo();
         painelEncerramento.SetActive(true);
         botaoMenuFinal.gameObject.SetActive(false);
-        foreach (Fala mensagem in mensagens)
+        textoEncerramento.gameObject.SetActive(false);
+        foreach (TMP_Text mensagem in mensagens)
         {
-            textoEncerramento.text = mensagem.texto;
+            if (mensagem == null) continue;
+            mensagem.gameObject.SetActive(true);
             yield return AguardarAvanco();
+            mensagem.gameObject.SetActive(false);
         }
         painelEncerramento.SetActive(false);
+        textoEncerramento.gameObject.SetActive(true);
     }
 
     private IEnumerator EncerramentoComum(bool registrarFinal)

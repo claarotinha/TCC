@@ -14,6 +14,7 @@ public class ChapterCard : MonoBehaviour
         public CanvasGroup group;
         public TMP_Text dateText;
         public TMP_Text titleText;
+        public GameObject imageAfterTitle;
     }
 
     [SerializeField] private Card[] cards;
@@ -70,13 +71,26 @@ public class ChapterCard : MonoBehaviour
         card.dateText.maxVisibleCharacters = 0;
         card.titleText.maxVisibleCharacters = 0;
         card.group.alpha = 0f;
+        if (card.imageAfterTitle != null) card.imageAfterTitle.SetActive(false);
         card.panel.SetActive(true);
         try
         {
             yield return Fade(card.group, 0f, 1f);
-            yield return Type(card.dateText);
-            yield return Wait(.35f);
-            yield return Type(card.titleText);
+            if (card.imageAfterTitle != null)
+            {
+                yield return Type(card.titleText);
+                yield return Wait(2f);
+                card.titleText.maxVisibleCharacters = 0;
+                card.imageAfterTitle.SetActive(true);
+                yield return Wait(.35f);
+                yield return Type(card.dateText);
+            }
+            else
+            {
+                yield return Type(card.dateText);
+                yield return Wait(.35f);
+                yield return Type(card.titleText);
+            }
             yield return Wait(Mathf.Max(readingTime, card.titleText.text.Length / 14f));
             yield return Fade(card.group, 1f, 0f);
         }
