@@ -2581,7 +2581,7 @@ SpriteRenderer:
   m_GlobalIlluminationMeshLod: 0
   m_SortingLayerID: 0
   m_SortingLayer: 0
-  m_SortingOrder: 201
+  m_SortingOrder: 205
   m_MaskInteraction: 0
   m_Sprite: {fileID: 21300000, guid: c7b11d73cf3554cca3848043952741ee, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
@@ -5361,8 +5361,8 @@ Transform:
   m_GameObject: {fileID: 883902234}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 166.4288, y: 4.3975, z: 0}
-  m_LocalScale: {x: 0.5609133, y: 0.5609133, z: 0.5609133}
+  m_LocalPosition: {x: 166.3815, y: 4.3975, z: 0}
+  m_LocalScale: {x: 0.56388617, y: 0.5609133, z: 0.5609133}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 9922000011}
@@ -7097,7 +7097,7 @@ SpriteRenderer:
   m_GlobalIlluminationMeshLod: 0
   m_SortingLayerID: 0
   m_SortingLayer: 0
-  m_SortingOrder: 203
+  m_SortingOrder: 205
   m_MaskInteraction: 0
   m_Sprite: {fileID: 21300000, guid: 2bf201d170454ceeb76de08c2415f56e, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
@@ -8346,7 +8346,7 @@ SpriteRenderer:
   m_GlobalIlluminationMeshLod: 0
   m_SortingLayerID: 0
   m_SortingLayer: 0
-  m_SortingOrder: 205
+  m_SortingOrder: 206
   m_MaskInteraction: 0
   m_Sprite: {fileID: 21300000, guid: 85479e3103f15df781ff1e87c6892992, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
@@ -9781,8 +9781,8 @@ Transform:
   m_GameObject: {fileID: 1472853915}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 237.8288, y: 4.3975, z: 0}
-  m_LocalScale: {x: 0.5609133, y: 0.5609133, z: 0.5609133}
+  m_LocalPosition: {x: 237.7928, y: 4.3975, z: 0}
+  m_LocalScale: {x: 0.56315696, y: 0.5609133, z: 0.5609133}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 9922000011}
@@ -15960,7 +15960,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.05, y: 0}
   m_AnchorMax: {x: 0.95, y: 0}
-  m_AnchoredPosition: {x: 6.161255, y: -14.1666565}
+  m_AnchoredPosition: {x: 6.161255, y: -14.166687}
   m_SizeDelta: {x: -175.51125, y: 126.05375}
   m_Pivot: {x: 0.5, y: 0}
 --- !u!222 &3000000101
@@ -18264,7 +18264,7 @@ SpriteRenderer:
   m_GlobalIlluminationMeshLod: 0
   m_SortingLayerID: 0
   m_SortingLayer: 0
-  m_SortingOrder: 26
+  m_SortingOrder: 21
   m_MaskInteraction: 0
   m_Sprite: {fileID: -2149937978384535056, guid: a472d33a55edfc14d8e4103b3a23f6e9, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
@@ -18849,7 +18849,7 @@ Transform:
   m_GameObject: {fileID: 4100000086}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 47.2, y: -0.97, z: 0}
+  m_LocalPosition: {x: 47.13, y: -0.62, z: 0}
   m_LocalScale: {x: 0.6286837, y: 0.6286837, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -18991,7 +18991,7 @@ Transform:
   m_GameObject: {fileID: 4100000090}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 38.52, y: -0.97, z: 0}
+  m_LocalPosition: {x: 38.57, y: -0.62, z: 0}
   m_LocalScale: {x: 0.6286837, y: 0.6286837, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -36289,7 +36289,7 @@ BoxCollider2D:
   m_SpriteTilingProperty:
     border: {x: 0, y: 0, z: 0, w: 0}
     pivot: {x: 0.5, y: 0.5}
-    oldSize: {x: 12.15, y: 8.79}
+    oldSize: {x: 12, y: 11.75}
     newSize: {x: 1, y: 1}
     adaptiveTilingThreshold: 0.5
     drawMode: 0
@@ -39236,7 +39236,7 @@ SpriteRenderer:
   m_GlobalIlluminationMeshLod: 0
   m_SortingLayerID: 0
   m_SortingLayer: 0
-  m_SortingOrder: 28
+  m_SortingOrder: 21
   m_MaskInteraction: 0
   m_Sprite: {fileID: 6038549675885326145, guid: b3deb06d317ccd847bc3d4f61be2c7ea, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
@@ -51249,7 +51249,7 @@ BoxCollider2D:
   m_UsedByEffector: 0
   m_CompositeOperation: 0
   m_CompositeOrder: 0
-  m_Offset: {x: 0, y: 0}
+  m_Offset: {x: 7.041027, y: 0}
   m_SpriteTilingProperty:
     border: {x: 0, y: 0, z: 0, w: 0}
     pivot: {x: 0.5, y: 0.5}
@@ -51259,7 +51259,7 @@ BoxCollider2D:
     drawMode: 0
     adaptiveTiling: 0
   m_AutoTiling: 0
-  m_Size: {x: 224, y: 30}
+  m_Size: {x: 204.32861, y: 30}
   m_EdgeRadius: 0
 --- !u!1 &7140000000100
 GameObject:
@@ -65607,6 +65607,10 @@ PrefabInstance:
     - target: {fileID: 1379084798599368103, guid: 2370313a80f82d6499f5c0b9579453d5, type: 3}
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5134987745664914185, guid: 2370313a80f82d6499f5c0b9579453d5, type: 3}
+      propertyPath: m_SortingOrder
+      value: 20
       objectReference: {fileID: 0}
     - target: {fileID: 8934688337501439506, guid: 2370313a80f82d6499f5c0b9579453d5, type: 3}
       propertyPath: m_Name
