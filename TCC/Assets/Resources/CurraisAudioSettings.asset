@@ -627,7 +627,7 @@ MonoBehaviour:
     - som: voz
       volume: 1
   - cena: CaminhoParaCasa
-    trilhaPrincipal: 1
+    trilhaPrincipal: 0.2
     radio: 1
     volumeDosEfeitos: 1
     trilhasEspeciais: []
@@ -741,7 +741,7 @@ MonoBehaviour:
     - som: aguaEstrada
       volume: 1
     - som: arvore
-      volume: 1
+      volume: 0.5
     - som: arvoreEstrada
       volume: 1
     - som: aveAmbiente
