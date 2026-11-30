@@ -48,7 +48,6 @@ public class SecaSleepSequence : MonoBehaviour
         fadeImage.gameObject.SetActive(true);
         fadeImage.raycastTarget = true;
         SetFade(1f);
-        AudioManager.PlayAmbience("vento");
         if (locationCard != null)
         {
             string mensagem = locationText != null ? locationText.text : string.Empty;

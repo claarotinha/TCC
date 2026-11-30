@@ -224,8 +224,6 @@ public partial class SegundaParada
     private IEnumerator MontarAcampamento()
     {
         sequenciaAbrigo = true; BloquearMovimento(); CapturarGrupoAbrigo();
-        AudioManager.PlayMoment("fogueira");
-        AudioManager.Play("aveAmbiente", 0.35f);
         PrepararFadeAcampamento(); yield return EscurecerAcampamento(1f);
         Vector3 lugar = mari.transform.position; lugar.x = quintaParada.position.x + 3f; Posicionar(mari.transform, lugar);
         lugar = mariquinha.transform.position; lugar.x = mari.transform.position.x - mariquinha.DistanciaAtras; Posicionar(mariquinha.transform, lugar);
@@ -261,11 +259,12 @@ public partial class SegundaParada
             (materiaisAcampamento & (1 << indiceMaterial)) != 0 || InventoryManager.Instance == null) return;
         ItemData[] itens = { galhosSecos, folhasSecas, galhosAlecrim };
         CollectPrompt coleta = FindAnyObjectByType<CollectPrompt>();
-        if (coleta != null) coleta.Show(itens[indiceMaterial], () =>
+        if (coleta != null && coleta.Show(itens[indiceMaterial], () =>
         {
             materiaisAcampamento |= 1 << indiceMaterial;
             AtualizarMateriaisAcampamento(); quadro = Time.frameCount; SalvarAcampamento();
-        }, alreadyExamined: true);
+        }, alreadyExamined: true))
+            AudioManager.PlayItem("clique", 0.22f);
     }
 
     private bool AcertouMaeAcampamento(Vector3 ponto)
@@ -482,6 +481,7 @@ public partial class SegundaParada
 
     private void RetomarConversaIrmas()
     {
+        AudioManager.PlayMoment("fogueira");
         if (primeiraEscolhaNoturna == 0)
             Falar(new[] { "Mariquinha" }, new[] { "Zefinha… Tu tá acordada?" }, () => MostrarEscolhaNoturna(false));
         else ContinuarPrimeiraEscolhaNoturna();

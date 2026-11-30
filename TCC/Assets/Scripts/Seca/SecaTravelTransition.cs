@@ -104,11 +104,13 @@ public class SecaTravelTransition : MonoBehaviour
             );
 
             fadeImage.color = new Color(0f, 0f, 0f, alpha);
+            AudioManager.SetSecaDepartureGain(1f - alpha);
 
             yield return null;
         }
 
         fadeImage.color = Color.black;
+        AudioManager.SetSecaDepartureGain(0f);
 
         // BeginTravel só é liberado após terminar a despedida.
         // O checkpoint da Estrada verifica os itens necessários antes de salvar.
@@ -146,6 +148,7 @@ public class SecaTravelTransition : MonoBehaviour
 
     private void RestoreTransition()
     {
+        AudioManager.SetSecaDepartureGain(1f);
         if (movementLocked && playerMovement != null)
             playerMovement.enabled = movementWasEnabled;
 

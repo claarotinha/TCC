@@ -807,12 +807,14 @@ public partial class SegundaParada : MonoBehaviour
         }
         if (alvo.StartsWith("pegada") && etapa == 2)
         {
+            AudioManager.PlayItem("clique", 0.22f);
             Falar(new[] { "Zefinha" }, new[] { "São as pegadas de Baleia. Ela passou por aqui, mais adiante." }, null, true);
             return;
         }
         if (alvo == "baleia" && etapa == 2 && !fugindo)
         {
             if (prea == null || InventoryManager.Instance == null) return;
+            AudioManager.PlayItem("botao", 0.35f);
             InventoryManager.Instance.AddItem(prea);
             baleiaSeguraPrea = false;
             MostrarBaleia(spriteBaleia);
@@ -1856,7 +1858,6 @@ public partial class SegundaParada : MonoBehaviour
     {
         ControleJornada jornada = ControleJornada.Instance;
         if (juazeiroConcluido || conversando || jornada == null || !jornada.ParadaAtiva || jornada.ParadaAtual != 4) return;
-        AudioManager.Play("arvoreEstrada", 0.45f);
         juazeiroIniciado = true;
         juazeiroConcluido = true;
         placaJuazeiroLida = true;

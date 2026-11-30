@@ -142,7 +142,7 @@ public sealed partial class AudioManager : MonoBehaviour
         if (transition == null && desired == background.clip) return;
         if (transition != null) StopCoroutine(transition);
         nextTrack = desired;
-        transition = StartCoroutine(ChangeBackground(desired));
+        transition = StartCoroutine(ChangeBackground(desired, activeScene == "Estrada" ? 1.8f : 0.7f));
     }
 
     public static void FadeForSeca()
@@ -239,11 +239,17 @@ public sealed partial class AudioManager : MonoBehaviour
         if (next != null) background.Play();
         for (float t = 0; t < fadeInSeconds; t += Time.unscaledDeltaTime)
         {
-            background.volume = Mathf.Lerp(0f, BackgroundVolume, t / fadeInSeconds);
+            background.volume = Mathf.Lerp(0f, BackgroundVolume * sleepGain, t / fadeInSeconds);
             yield return null;
         }
         background.volume = BackgroundVolume;
         transition = null;
+    }
+
+    public static void SetSecaDepartureGain(float gain)
+    {
+        if (instance != null && instance.activeScene == "Seca")
+            instance.sleepGain = Mathf.Clamp01(gain);
     }
 
     private void UpdateMusic()

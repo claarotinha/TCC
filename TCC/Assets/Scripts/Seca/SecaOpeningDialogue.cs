@@ -97,7 +97,6 @@ public class SecaOpeningDialogue : MonoBehaviour
         if (sleepSequence != null) yield return sleepSequence.ShowArrivalCard();
         else
         {
-            AudioManager.PlayAmbience("vento");
             AudioManager.PlaySecaArrival();
         }
 
