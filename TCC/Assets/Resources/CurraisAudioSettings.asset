@@ -117,7 +117,7 @@ MonoBehaviour:
     - som: voz
       volume: 1
   - cena: Intro
-    trilhaPrincipal: 1
+    trilhaPrincipal: 0.5
     radio: 1
     volumeDosEfeitos: 1
     trilhasEspeciais: []
@@ -219,7 +219,7 @@ MonoBehaviour:
     - som: voz
       volume: 1
   - cena: Splash
-    trilhaPrincipal: 1
+    trilhaPrincipal: 0.5
     radio: 1
     volumeDosEfeitos: 1
     trilhasEspeciais: []
@@ -321,7 +321,7 @@ MonoBehaviour:
     - som: voz
       volume: 1
   - cena: MenuPrincipal
-    trilhaPrincipal: 1
+    trilhaPrincipal: 0.8
     radio: 1
     volumeDosEfeitos: 1
     trilhasEspeciais: []
@@ -639,7 +639,7 @@ MonoBehaviour:
     - som: aguaEstrada
       volume: 1
     - som: arvore
-      volume: 1
+      volume: 0.5
     - som: arvoreEstrada
       volume: 1
     - som: aveAmbiente
@@ -669,7 +669,7 @@ MonoBehaviour:
     - som: corrida
       volume: 1
     - som: criancaCidade
-      volume: 1
+      volume: 0
     - som: criancas
       volume: 1
     - som: criancasBrincando
@@ -729,7 +729,7 @@ MonoBehaviour:
     - som: voz
       volume: 1
   - cena: Casa_Manha
-    trilhaPrincipal: 1
+    trilhaPrincipal: 0.2
     radio: 1
     volumeDosEfeitos: 1
     trilhasEspeciais: []
@@ -831,8 +831,8 @@ MonoBehaviour:
     - som: voz
       volume: 1
   - cena: Quartinho
-    trilhaPrincipal: 1
-    radio: 1
+    trilhaPrincipal: 0.2
+    radio: 0.4
     volumeDosEfeitos: 1
     trilhasEspeciais: []
     efeitos:
@@ -929,12 +929,12 @@ MonoBehaviour:
     - som: tosseMulher
       volume: 1
     - som: vento
-      volume: 1
+      volume: 0
     - som: voz
       volume: 1
   - cena: Seca
-    trilhaPrincipal: 1
-    radio: 1
+    trilhaPrincipal: 0.2
+    radio: 0.4
     volumeDosEfeitos: 1
     trilhasEspeciais: []
     efeitos:
@@ -971,7 +971,7 @@ MonoBehaviour:
     - som: clique
       volume: 1
     - som: comer
-      volume: 1
+      volume: 0.6
     - som: corrida
       volume: 1
     - som: criancaCidade
@@ -1031,11 +1031,11 @@ MonoBehaviour:
     - som: tosseMulher
       volume: 1
     - som: vento
-      volume: 1
+      volume: 0
     - som: voz
       volume: 1
   - cena: Cutscene
-    trilhaPrincipal: 1
+    trilhaPrincipal: 0.2
     radio: 1
     volumeDosEfeitos: 1
     trilhasEspeciais: []
@@ -1137,7 +1137,7 @@ MonoBehaviour:
     - som: voz
       volume: 1
   - cena: Estrada
-    trilhaPrincipal: 1
+    trilhaPrincipal: 0.3
     radio: 1
     volumeDosEfeitos: 1
     trilhasEspeciais:
@@ -1195,7 +1195,7 @@ MonoBehaviour:
     - som: espelho
       volume: 1
     - som: estilingue
-      volume: 1
+      volume: 0.6
     - som: faca
       volume: 1
     - som: folhaNova
@@ -1239,11 +1239,11 @@ MonoBehaviour:
     - som: tosseMulher
       volume: 1
     - som: vento
-      volume: 1
+      volume: 0.1
     - som: voz
       volume: 1
   - cena: Currais
-    trilhaPrincipal: 1
+    trilhaPrincipal: 0.2
     radio: 1
     volumeDosEfeitos: 1
     trilhasEspeciais:
