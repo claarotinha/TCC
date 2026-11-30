@@ -27,12 +27,12 @@ public class IntroSequenceManager : MonoBehaviour
 
         yield return PlayPanel(warningPanel);
 
-        yield return PlayPanel(fictionPanel, iniciarMusicaNoFadeFinal: true);
+        yield return PlayPanel(fictionPanel, iniciarMusica: true);
 
         SceneManager.LoadScene(nextScene);
     }
 
-    IEnumerator PlayPanel(CanvasGroup panel, bool iniciarMusicaNoFadeFinal = false)
+    IEnumerator PlayPanel(CanvasGroup panel, bool iniciarMusica = false)
     {
         productionPanel.gameObject.SetActive(false);
         warningPanel.gameObject.SetActive(false);
@@ -41,6 +41,7 @@ public class IntroSequenceManager : MonoBehaviour
         panel.gameObject.SetActive(true);
 
         panel.alpha = 0;
+        if (iniciarMusica) AudioManager.PlayIntroOutro();
 
         // Fade In
         float t = 0;
@@ -57,7 +58,6 @@ public class IntroSequenceManager : MonoBehaviour
         yield return new WaitForSeconds(displayTime);
 
         // Fade Out
-        if (iniciarMusicaNoFadeFinal) AudioManager.PlayIntroOutro();
 
         t = 0;
 

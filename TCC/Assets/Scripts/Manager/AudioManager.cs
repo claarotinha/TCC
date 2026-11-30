@@ -116,15 +116,28 @@ public sealed partial class AudioManager : MonoBehaviour
     public static void PlayIntroOutro()
     {
         if (instance != null && instance.musicCatalog != null && instance.activeScene == "Intro")
-            instance.SetBackgroundImmediately(instance.musicCatalog.introducao);
+            instance.SetBackgroundImmediately(instance.musicCatalog.introducao, loop: false);
     }
 
-    private void SetBackgroundImmediately(AudioClip clip)
+    public static double IntroSecondsRemaining
+    {
+        get
+        {
+            if (instance == null || instance.musicCatalog == null) return 0d;
+            AudioSource source = instance.background;
+            AudioClip clip = instance.musicCatalog.introducao;
+            if (clip == null || source.clip != clip || source.loop || !source.isPlaying) return 0d;
+            return (clip.samples - source.timeSamples) / (double)clip.frequency;
+        }
+    }
+
+    private void SetBackgroundImmediately(AudioClip clip, bool loop = true)
     {
         if (transition != null) StopCoroutine(transition);
         transition = null;
         nextTrack = clip;
         background.Stop();
+        background.loop = loop;
         background.clip = clip;
         background.volume = backgroundGain * AudioVolumeChannel.MusicVolume;
         if (clip != null) background.Play();
@@ -134,7 +147,8 @@ public sealed partial class AudioManager : MonoBehaviour
     {
         switch (scene)
         {
-            case "Splash": case "Cutscene": return musicCatalog.introducao;
+            case "Splash": return background.clip == musicCatalog.introducao ? background.clip : null;
+            case "Cutscene": return musicCatalog.introducao;
             case "Escola": return null; // O sinal e as vozes da escola sao a paisagem sonora desta cena.
             case "MenuPrincipal": return musicCatalog.menu;
             case "CaminhoParaCasa": case "Casa_Manha": return musicCatalog.antesB;
@@ -156,6 +170,7 @@ public sealed partial class AudioManager : MonoBehaviour
             yield return null;
         }
         background.Stop();
+        background.loop = true;
         background.clip = next;
         background.volume = 0f;
         if (next != null) background.Play();

@@ -30,6 +30,7 @@ public class SplashManager : MonoBehaviour
     private bool mostrouAviso;
     private bool canSkip;
     private bool leaving;
+    private bool videoFinished;
 
     private void Awake()
     {
@@ -81,6 +82,12 @@ public class SplashManager : MonoBehaviour
     private void VideoPreparado(VideoPlayer player)
     {
         if (leaving || player != videoPlayer) return;
+        double restante = AudioManager.IntroSecondsRemaining;
+        if (restante > 0d && player.length > 0d)
+        {
+            // Compensa o tempo de carregamento sem reiniciar a faixa.
+            player.playbackSpeed = (float)(player.length / restante);
+        }
         player.Play();
     }
 
@@ -165,7 +172,13 @@ public class SplashManager : MonoBehaviour
 
     private void Update()
     {
-        if (!leaving) AtualizarCreditos();
+        if (leaving) return;
+        if (videoFinished && AudioManager.IntroSecondsRemaining <= 0d)
+        {
+            GoToMenu();
+            return;
+        }
+        AtualizarCreditos();
         if (canSkip && !leaving && Input.GetKeyDown(KeyCode.Escape))
             PularVideo();
     }
@@ -177,7 +190,8 @@ public class SplashManager : MonoBehaviour
         // Só libera ESC para a próxima exibição depois de assistir até o fim.
         PlayerPrefs.SetInt(IntroWatchedKey, 1);
         PlayerPrefs.Save();
-        GoToMenu();
+        videoFinished = true;
+        if (AudioManager.IntroSecondsRemaining <= 0d) GoToMenu();
     }
 
     private void PularVideo()
