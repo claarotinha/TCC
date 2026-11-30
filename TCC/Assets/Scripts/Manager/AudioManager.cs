@@ -399,6 +399,7 @@ public sealed partial class AudioManager : MonoBehaviour
         if (momentFade != null) StopCoroutine(momentFade);
         momentFade = null;
         activeMoment = name;
+        if (ambience != null) ambience.mute = MuteCrowdDuringMoment;
         bool soft = UsesSoftMomentTransition(name);
         momentBlend = soft ? 0f : 1f;
         moment.Stop();

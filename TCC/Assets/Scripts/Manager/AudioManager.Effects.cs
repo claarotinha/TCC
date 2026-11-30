@@ -9,6 +9,8 @@ public sealed partial class AudioManager
     private CurraisEffectsCatalog effectsCatalog;
     private AudioSource oneShots, sceneOneShots, ambience, footsteps, typing;
     private string ambienceName;
+    private bool MuteCrowdDuringMoment =>
+        ambienceName == "murmuro" && UsesSoftMomentTransition(activeMoment);
     private string footstepsName;
     private float lastItemSoundTime = -1f;
     private string lastItemSound;
@@ -145,6 +147,7 @@ public sealed partial class AudioManager
         instance.ambience.Stop();
         instance.ambience.clip = clip;
         instance.ambience.volume = 0.24f * AudioVolumeChannel.EffectsVolume * instance.EffectVolume(name) * instance.BackgroundMix;
+        instance.ambience.mute = instance.MuteCrowdDuringMoment;
         instance.ambience.Play();
     }
 
@@ -163,7 +166,10 @@ public sealed partial class AudioManager
         if (footsteps.isPlaying)
             footsteps.volume = 0.28f * AudioVolumeChannel.EffectsVolume * EffectVolume(footstepsName);
         if (ambience != null && ambience.isPlaying)
+        {
+            ambience.mute = MuteCrowdDuringMoment;
             ambience.volume = 0.24f * AudioVolumeChannel.EffectsVolume * EffectVolume(ambienceName) * BackgroundMix;
+        }
     }
 
     private AudioClip Resolve(string name)
