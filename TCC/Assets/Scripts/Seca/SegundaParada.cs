@@ -789,6 +789,8 @@ public partial class SegundaParada : MonoBehaviour
         }
         if (alvo == "plantaMedicinal" || alvo == "mulherRetirante" || alvo == "meninoRetirante" || alvo == "pessoaDeitada")
         {
+            if (alvo == "mulherRetirante" || alvo == "meninoRetirante")
+                AudioManager.PlayItem("clique", 0.22f);
             InteragirEncontroTerceira(alvo);
             return;
         }

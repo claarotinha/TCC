@@ -89,6 +89,7 @@ public class NPCDialogue : MonoBehaviour
 
             ShowPanel();
             currentObject = this;
+            AudioManager.PlayItem("clique", 0.22f);
             StartInitialDialogue();
         }
     }

@@ -128,10 +128,12 @@ public partial class EntradaCurrais
         {
             if (Input.GetKeyDown(KeyCode.E)) ConversarPresencaProxima();
             else if (Input.GetMouseButtonDown(0) && !SobreInterface() &&
-                InvestigationGuard.TryGetPointerPosition(out Vector2 pontoLivre)) InteragirPresenca(pontoLivre);
+                InvestigationGuard.TryGetPointerPosition(out Vector2 pontoLivre) && InteragirPresenca(pontoLivre))
+                AudioManager.PlayItem("clique", 0.22f);
             return;
         }
 
+        if (Input.GetMouseButtonDown(0)) AudioManager.PlayItem("clique", 0.22f);
         if (alvo == AreaCabacaMesa) Iniciar(RecolherCabacaMesa());
         else if (alvo == areaFiscalEntrada || alvo == areaMesaRevista) MenuRevista();
         else if (alvo == areaDiarioRetido) Iniciar(DizerEntradaUmaVez("caderno-conferencia", cadernoEmConferencia));

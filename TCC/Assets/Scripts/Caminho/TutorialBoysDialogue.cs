@@ -199,6 +199,7 @@ public class TutorialBoysDialogue : MonoBehaviour
         current = this;
         openedFrame = Time.frameCount;
 
+        AudioManager.PlayItem("clique", 0.22f);
         ShowPanel();
         ShowChoices();
     }

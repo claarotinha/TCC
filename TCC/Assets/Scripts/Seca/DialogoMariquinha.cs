@@ -74,7 +74,11 @@ public class DialogoMariquinha : MonoBehaviour
             Bounds bounds = visual.bounds;
             hit = bounds.Contains(new Vector3(point.x, point.y, bounds.center.z));
         }
-        if (hit) Iniciar();
+        if (hit)
+        {
+            AudioManager.PlayItem("clique", 0.22f);
+            Iniciar();
+        }
     }
 
     public bool CanInteract => isActiveAndEnabled && !conversando && Time.timeScale > 0f &&

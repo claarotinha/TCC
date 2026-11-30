@@ -119,7 +119,10 @@ public class MotherDiaryDialogue : MonoBehaviour
             Camera.main.ScreenToWorldPoint(Input.mousePosition);
 
         if (motherCollider.OverlapPoint(mousePosition))
+        {
+            AudioManager.PlayItem("clique", 0.22f);
             OpenDialogue();
+        }
     }
 
     private void OpenDialogue()

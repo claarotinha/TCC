@@ -121,6 +121,7 @@ public class MotherDialogue : MonoBehaviour
 
         if (motherCollider.OverlapPoint(mousePosition))
         {
+            AudioManager.PlayItem("clique", 0.22f);
             if (FalouSobreTrabalho)
                 OpenChoices();
             else

@@ -178,8 +178,7 @@ public sealed partial class AudioManager : MonoBehaviour
             case "Cutscene": return musicCatalog.introducao;
             case "Escola": return null; // O sinal e as vozes da escola sao a paisagem sonora desta cena.
             case "MenuPrincipal": return musicCatalog.menu;
-            case "CaminhoParaCasa": case "Casa_Manha": return musicCatalog.antesB;
-            case "Quartinho": return musicCatalog.antesA;
+            case "CaminhoParaCasa": case "Casa_Manha": case "Quartinho": return musicCatalog.antesB;
             case "Seca": return musicCatalog.seca;
             case "Estrada": return musicCatalog.estrada;
             case "Currais": return musicCatalog.currais;

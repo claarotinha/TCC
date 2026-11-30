@@ -486,7 +486,11 @@ public partial class EntradaCurrais : MonoBehaviour
         if (!plano.Raycast(raio, out float distanciaDoRaio)) return;
         Vector2 ponto = raio.GetPoint(distanciaDoRaio);
         if (Dados.curraisEtapaEntrada != 4) return;
-        if (InteragirBusca(ponto) || InteragirPresenca(ponto)) return;
+        if (InteragirBusca(ponto) || InteragirPresenca(ponto))
+        {
+            AudioManager.PlayItem("clique", 0.22f);
+            return;
+        }
         foreach (Exame exame in exames)
         {
             if (exame.area != null && exame.area.enabled && exame.area.OverlapPoint(ponto))
