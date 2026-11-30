@@ -868,7 +868,11 @@ public partial class SegundaParada : MonoBehaviour
             if (rotulo != null) rotulo.text = opcoes[i];
             int escolha = i;
             botao.onClick.RemoveAllListeners();
-            botao.onClick.AddListener(() => EscolhaFeita(escolha));
+            botao.onClick.AddListener(() =>
+            {
+                AudioManager.PlayItem("blop", 0.4f);
+                EscolhaFeita(escolha);
+            });
             botao.interactable = true;
         }
     }
@@ -1770,6 +1774,7 @@ public partial class SegundaParada : MonoBehaviour
     {
         if (!perguntasAbertas || !esperandoEscolha || escolha < 0 || escolha > 3 ||
             PauseHelper.BlockInput() || Time.timeScale == 0f) return;
+        AudioManager.PlayItem("blop", 0.4f);
         if (escolha == 3) { SairConversaAntonio(); return; }
         perguntasAbertas = false;
         esperandoEscolha = false;

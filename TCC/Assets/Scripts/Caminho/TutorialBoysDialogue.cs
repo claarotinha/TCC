@@ -93,9 +93,21 @@ public class TutorialBoysDialogue : MonoBehaviour
         SetChoiceText(choice2, "Onde foi?");
         SetChoiceText(choice3, "Vou ajudar");
 
-        choice1.onClick.AddListener(AskWhatHappened);
-        choice2.onClick.AddListener(AskWhere);
-        choice3.onClick.AddListener(OfferHelp);
+        choice1.onClick.AddListener(() =>
+        {
+            AudioManager.PlayItem("blop", 0.4f);
+            AskWhatHappened();
+        });
+        choice2.onClick.AddListener(() =>
+        {
+            AudioManager.PlayItem("blop", 0.4f);
+            AskWhere();
+        });
+        choice3.onClick.AddListener(() =>
+        {
+            AudioManager.PlayItem("blop", 0.4f);
+            OfferHelp();
+        });
 
         choicesContainer.SetActive(false);
         HidePanel();

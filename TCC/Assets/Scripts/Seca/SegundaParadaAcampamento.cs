@@ -517,7 +517,12 @@ public partial class SegundaParada
             TMP_Text texto = botao.GetComponentInChildren<TMP_Text>(true);
             if (texto != null) texto.text = opcoes[i];
             int opcao = i + 1;
-            botao.onClick.RemoveAllListeners(); botao.onClick.AddListener(() => EscolherNoite(opcao));
+            botao.onClick.RemoveAllListeners();
+            botao.onClick.AddListener(() =>
+            {
+                AudioManager.PlayItem("blop", 0.4f);
+                EscolherNoite(opcao);
+            });
             botao.interactable = true;
         }
         quadro = Time.frameCount;

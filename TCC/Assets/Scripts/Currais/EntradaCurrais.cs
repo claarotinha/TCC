@@ -927,6 +927,7 @@ public partial class EntradaCurrais : MonoBehaviour
     {
         if (!menuAberto || Time.frameCount <= quadroBloqueado || PauseHelper.BlockInput() || Time.timeScale <= 0f ||
             acoesMenu == null || indice < 0 || indice >= acoesMenu.Length) return;
+        AudioManager.PlayItem("blop", 0.4f);
         Action acao = acoesMenu[indice];
         acoesMenu = null;
         menuAberto = false;
@@ -973,11 +974,7 @@ public partial class EntradaCurrais : MonoBehaviour
         for (int i = 0; i < acoes.Length; i++)
         {
             int opcao = i;
-            acoes[i] = () =>
-            {
-                AudioManager.PlayItem("blop", 0.4f);
-                escolhaRecebida = opcao;
-            };
+            acoes[i] = () => escolhaRecebida = opcao;
         }
         MostrarOpcoes(personagem, texto, rotulos, acoes);
         while (escolhaRecebida < 0) yield return null;

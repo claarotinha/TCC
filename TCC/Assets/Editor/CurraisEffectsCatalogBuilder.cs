@@ -8,6 +8,16 @@ public static class CurraisEffectsCatalogBuilder
     private const string Path = "Assets/Resources/CurraisEffectsCatalog.asset";
     static CurraisEffectsCatalogBuilder() => EditorApplication.delayCall += Build;
 
+    [MenuItem("CURRAIS/Audio/Volumes por cena")]
+    private static void AbrirVolumesPorCena()
+    {
+        var configuracao = AssetDatabase.LoadAssetAtPath<CurraisAudioSettings>(
+            "Assets/Resources/CurraisAudioSettings.asset");
+        if (configuracao == null) return;
+        Selection.activeObject = configuracao;
+        EditorGUIUtility.PingObject(configuracao);
+    }
+
     [MenuItem("CURRAIS/Audio/Atualizar efeitos")]
     public static void Build()
     {

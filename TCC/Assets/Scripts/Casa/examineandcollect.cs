@@ -95,7 +95,6 @@ public class CollectableExamine : MonoBehaviour
                 // Se clicou neste objeto
                 if (clickedThis)
                 {
-                    if (isTutorialBall) AudioManager.PlayItem("clique", 0.55f);
 
                     // Depois da conversa com o grupo, vai direto à confirmação.
                     if (examined && (!isTutorialBall || (tutorial != null &&
@@ -243,13 +242,14 @@ public class CollectableExamine : MonoBehaviour
             return;
         }
 
-        prompt.Show(itemData, () =>
+        bool opened = prompt.Show(itemData, () =>
         {
             GameProgress.Instance?.MarkObjectCollected(progressId);
             if (isTutorialBall)
                 TutorialManager.Instance?.ReportBallCollected();
             Destroy(gameObject);
         }, alreadyExamined: true);
+        if (opened && isTutorialBall) AudioManager.PlayItem("clique", 0.55f);
     }
 
     public static bool IsShowing()

@@ -315,6 +315,7 @@ public class SecaMealDialogue : MonoBehaviour
             return;
         }
 
+        AudioManager.PlayItem("blop", 0.4f);
         AudioManager.Play("comer", 0.5f);
         FoodChoiceIndex = index;
         showingChoices = false;

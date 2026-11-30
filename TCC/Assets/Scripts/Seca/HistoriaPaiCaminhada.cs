@@ -168,7 +168,11 @@ public class HistoriaPaiCaminhada : MonoBehaviour
             if (rotulo != null) rotulo.text = titulos[i];
             int escolha = i + 1;
             botao.onClick.RemoveAllListeners();
-            botao.onClick.AddListener(() => Escolher(escolha));
+            botao.onClick.AddListener(() =>
+            {
+                AudioManager.PlayItem("blop", 0.4f);
+                Escolher(escolha);
+            });
             botao.interactable = true;
         }
     }

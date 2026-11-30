@@ -206,21 +206,33 @@ public class MotherDialogue : MonoBehaviour
             "Reclamar";
 
         choice1.onClick.RemoveAllListeners();
-        choice1.onClick.AddListener(ReclamarNome);
+        choice1.onClick.AddListener(() =>
+        {
+            AudioManager.PlayItem("blop", 0.4f);
+            ReclamarNome();
+        });
 
         // FALAR SOBRE O TRABALHO
         choice2.GetComponentInChildren<TMP_Text>().text =
             "O trabalho";
 
         choice2.onClick.RemoveAllListeners();
-        choice2.onClick.AddListener(FalarTrabalho);
+        choice2.onClick.AddListener(() =>
+        {
+            AudioManager.PlayItem("blop", 0.4f);
+            FalarTrabalho();
+        });
 
         // SAIR
         choice3.GetComponentInChildren<TMP_Text>().text =
             "Sair";
 
         choice3.onClick.RemoveAllListeners();
-        choice3.onClick.AddListener(FecharDialogo);
+        choice3.onClick.AddListener(() =>
+        {
+            AudioManager.PlayItem("blop", 0.4f);
+            FecharDialogo();
+        });
     }
 
     // ==================================================

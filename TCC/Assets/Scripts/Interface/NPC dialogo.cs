@@ -199,7 +199,11 @@ public class NPCDialogue : MonoBehaviour
                 optionButtons[i].onClick.RemoveAllListeners();
 
                 int index = i;
-                optionButtons[i].onClick.AddListener(() => SelectOption(index));
+                optionButtons[i].onClick.AddListener(() =>
+                {
+                    AudioManager.PlayItem("blop", 0.4f);
+                    SelectOption(index);
+                });
             }
             else
             {

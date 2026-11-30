@@ -239,7 +239,11 @@ public class MotherDiaryDialogue : MonoBehaviour
             text.text = label;
 
         button.onClick.RemoveAllListeners();
-        button.onClick.AddListener(action);
+        button.onClick.AddListener(() =>
+        {
+            AudioManager.PlayItem("blop", 0.4f);
+            action();
+        });
     }
 
     private void LeaveDialogue()
