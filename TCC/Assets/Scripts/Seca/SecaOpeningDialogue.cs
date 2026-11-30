@@ -125,6 +125,7 @@ public class SecaOpeningDialogue : MonoBehaviour
         if (Time.frameCount > displayedFrame &&
             Input.GetMouseButtonDown(0))
         {
+            AudioManager.PlayItem("blop", 0.4f);
             Advance();
         }
     }

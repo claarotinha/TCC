@@ -31,6 +31,6 @@ public class MenuManager : MonoBehaviour
 
     public void SairJogo()
     {
-        Application.Quit();
+        AudioManager.QuitWithMenuButton();
     }
 }

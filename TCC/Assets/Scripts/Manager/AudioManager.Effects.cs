@@ -1,3 +1,4 @@
+using System.Collections;
 using UnityEngine;
 using UnityEngine.SceneManagement;
 using UnityEngine.Events;
@@ -13,6 +14,31 @@ public sealed partial class AudioManager
     private string lastItemSound;
 
     public static void PlayMenuButton() => PlayItem("botao", 0.55f);
+
+    private bool quitting;
+
+    public static void QuitWithMenuButton()
+    {
+        if (instance == null)
+        {
+            Application.Quit();
+            return;
+        }
+
+        if (instance.quitting) return;
+        instance.quitting = true;
+        PlayMenuButton();
+        instance.StartCoroutine(instance.QuitAfterMenuSound());
+    }
+
+    private IEnumerator QuitAfterMenuSound()
+    {
+        AudioClip clip = effectsCatalog != null ? effectsCatalog.botao : null;
+        if (clip != null) yield return new WaitForSecondsRealtime(clip.length);
+        Application.Quit();
+        quitting = false;
+    }
+
 
     public static void BindMenuButton(Button button, UnityAction action)
     {

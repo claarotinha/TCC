@@ -144,7 +144,7 @@ public class HiddenPhoto : MonoBehaviour
         closeButton.gameObject.SetActive(true);
 
         readButton.onClick.AddListener(ReadPhoto);
-        closeButton.onClick.AddListener(ClosePhoto);
+        AudioManager.BindMenuButton(closeButton, ClosePhoto);
 
         photoPanel.transform.SetAsLastSibling();
         photoPanel.SetActive(true);
@@ -208,7 +208,7 @@ public class HiddenPhoto : MonoBehaviour
             readButton.onClick.RemoveListener(ReadPhoto);
 
         if (closeButton != null)
-            closeButton.onClick.RemoveListener(ClosePhoto);
+            AudioManager.UnbindMenuButton(closeButton, ClosePhoto);
 
         if (photoPanel != null)
             photoPanel.SetActive(false);
