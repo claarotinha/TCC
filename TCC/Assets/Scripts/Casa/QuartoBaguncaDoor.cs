@@ -83,6 +83,7 @@ public class QuartoBaguncaDoor : MonoBehaviour
             buttonSim == null || buttonNao == null)
             return;
 
+        AudioManager.PlayItem("blop", 0.4f);
         confirmPanel.SetActive(true);
         openedPanel = confirmPanel;
 
@@ -108,6 +109,7 @@ public class QuartoBaguncaDoor : MonoBehaviour
     {
         unlocked = true;
         AudioManager.PlayItem("chave", 0.7f);
+        AudioManager.PlayItem("porta", 0.65f);
         GameProgress.Instance?.UnlockQuartinho();
         AtualizarVisual();
         FecharConfirmacao();
@@ -120,7 +122,6 @@ public class QuartoBaguncaDoor : MonoBehaviour
         FecharConfirmacao();
         ExamineObject.HideCurrentPanel();
         InventoryTabController.Instance?.Close();
-        AudioManager.PlayItem("porta", 0.65f);
         SceneManager.LoadScene("Quartinho");
     }
 

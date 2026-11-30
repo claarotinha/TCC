@@ -240,7 +240,9 @@ public class ExamineObject : MonoBehaviour
         isShowing = true;
         currentObject = this;
         // Feedback discreto para examines de todas as cenas, sem substituir efeitos proprios.
-        AudioManager.PlayItem("clique", 0.22f);
+        bool isDoor = name.StartsWith("porta", System.StringComparison.OrdinalIgnoreCase) ||
+            GetComponent<QuartoBaguncaDoor>() != null || GetComponentInChildren<HouseEntrance>(true) != null;
+        AudioManager.PlayItem(isDoor ? "blop" : "clique", isDoor ? 0.4f : 0.22f);
         Opened?.Invoke();
     }
 

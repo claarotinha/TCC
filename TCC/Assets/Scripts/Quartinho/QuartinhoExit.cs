@@ -77,6 +77,7 @@ public class QuartinhoExit : MonoBehaviour
 
     private void ShowConfirmation()
     {
+        AudioManager.PlayItem("blop", 0.4f);
         exitPanel.transform.SetAsLastSibling();
         exitPanel.SetActive(true);
         InvestigationGuard.BlockCurrentClick();

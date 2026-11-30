@@ -89,6 +89,7 @@ public class HouseEntrance : MonoBehaviour
             return;
         }
 
+        AudioManager.PlayItem("blop", 0.4f);
         confirmText.text = "Deseja entrar em casa?";
         buttonSim.gameObject.SetActive(true);
         buttonNao.gameObject.SetActive(true);

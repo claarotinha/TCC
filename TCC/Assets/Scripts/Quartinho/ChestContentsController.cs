@@ -74,7 +74,7 @@ public class ChestContentsController : MonoBehaviour
                 image.preserveAspect = true;
             }
         }
-        closeContentsButton.onClick.AddListener(Close);
+        AudioManager.BindMenuButton(closeContentsButton, Close);
         AudioManager.BindMenuButton(collectDiaryButton, ConfirmDiary);
         RefreshDiary();
     }
@@ -244,7 +244,7 @@ public class ChestContentsController : MonoBehaviour
                 if (itemButtons[i] != null)
                     itemButtons[i].onClick.RemoveListener(examineActions[i]);
             }
-            closeContentsButton.onClick.RemoveListener(Close);
+            AudioManager.UnbindMenuButton(closeContentsButton, Close);
             AudioManager.UnbindMenuButton(collectDiaryButton, ConfirmDiary);
         }
         if (Instance == this)

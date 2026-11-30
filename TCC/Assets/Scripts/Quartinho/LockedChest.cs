@@ -77,6 +77,7 @@ public class LockedChest : MonoBehaviour
         if (!interactionCollider.OverlapPoint(mousePosition))
             return;
 
+        AudioManager.PlayItem("blop", 0.4f);
         if (codeController.Unlocked)
             contentsController.Open();
         else

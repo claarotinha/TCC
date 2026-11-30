@@ -160,7 +160,6 @@ public class CollectPrompt : MonoBehaviour
         {
             "Galho" => "galho",
             "Galhos secos" or "Galhos de alecrim" or "Folhas secas" or "Planta medicinal" => "folhas",
-            "Chave do quartinho" => "chave",
             _ => null
         };
         if (efeito != null) AudioManager.PlayItem(efeito, 0.65f);

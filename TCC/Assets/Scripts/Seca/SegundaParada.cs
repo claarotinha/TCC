@@ -826,7 +826,11 @@ public partial class SegundaParada : MonoBehaviour
                 "Vem, Baleia. Agora fica pertinho, viu?"
             }, () => { etapa = 5; });
         }
-        else if (alvo == "casa" && etapa == 6) IniciarChegadaCasa();
+        else if (alvo == "casa" && etapa == 6)
+        {
+            AudioManager.PlayItem("blop", 0.4f);
+            IniciarChegadaCasa();
+        }
     }
 
     private Vector2 Posicao(string alvo)
