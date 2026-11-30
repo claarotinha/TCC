@@ -84,7 +84,6 @@ public class SecaOpeningDialogue : MonoBehaviour
 
         if (mariquinha != null)
         {
-            foreach (Animator a in mariquinha.GetComponentsInChildren<Animator>(true)) a.enabled = false;
             SpriteRenderer irma = mariquinha.GetComponent<SpriteRenderer>();
             SpriteRenderer prota = playerMovement.GetComponent<SpriteRenderer>();
             if (irma != null && prota != null && irma.bounds.size.y > .001f)
@@ -142,11 +141,32 @@ public class SecaOpeningDialogue : MonoBehaviour
 
         if (currentLine >= lines.Length)
         {
-            FinishDialogue();
+            dialogueRunning = false;
+            dialogueUI.SetActive(false);
+            StartCoroutine(SairDoQuarto());
             return;
         }
 
         ShowLine();
+    }
+
+    private IEnumerator SairDoQuarto()
+    {
+        if (mariquinha != null && saidaMariquinha != null)
+        {
+            Transform personagem = mariquinha.transform;
+            Vector3 destino = personagem.position;
+            destino.x = saidaMariquinha.position.x;
+            const float velocidade = 3.5f;
+            while (personagem.position != destino)
+            {
+                if (!UniversalPauseManager.IsPaused)
+                    personagem.position = Vector3.MoveTowards(personagem.position, destino, velocidade * Time.deltaTime);
+                yield return null;
+            }
+            mariquinha.SetActive(false);
+        }
+        FinishDialogue();
     }
 
     public void HideMariquinhaForSecondWake()
