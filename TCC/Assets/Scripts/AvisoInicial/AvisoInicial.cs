@@ -11,9 +11,6 @@ public class AvisoInicial : MonoBehaviour
     [SerializeField] private CanvasGroup orientacoes;
     [SerializeField] private RectTransform solAviso;
 
-    [Header("Som")]
-    public AudioSource typingSound;
-
     [Header("Configuração")]
     public float tempoEntreLetras = 0.08f;
     public float tempoDepoisDoTexto = 2f;
@@ -73,13 +70,11 @@ public class AvisoInicial : MonoBehaviour
             orientacoes.gameObject.SetActive(false);
         }
 
-        AudioManager.PlayAmbience("giz", typingSound != null ? typingSound.clip : null);
         foreach (char letra in mensagem)
         {
             textoAviso.text += letra;
             yield return WaitUnpaused(Mathf.Max(0f, tempoEntreLetras));
         }
-        AudioManager.StopAmbience("giz");
         yield return WaitUnpaused(Mathf.Max(0f, tempoDepoisDoTexto));
         SceneManager.LoadScene("Escola");
     }
@@ -97,10 +92,6 @@ public class AvisoInicial : MonoBehaviour
         orientacoes.alpha = para;
     }
 
-    private void OnDisable()
-    {
-        AudioManager.StopAmbience("giz");
-    }
     private IEnumerator WaitUnpaused(float seconds)
     {
         float elapsed = 0f;

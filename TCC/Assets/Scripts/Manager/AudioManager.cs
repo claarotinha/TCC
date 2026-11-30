@@ -101,6 +101,11 @@ public sealed partial class AudioManager : MonoBehaviour
         moment.clip = null;
         if (musicCatalog == null) return;
         AudioClip desired = SceneTrack(scene.name);
+        if (activeScene == "MenuPrincipal" || activeScene == "AvisoInicial")
+        {
+            SetBackgroundImmediately(desired);
+            return;
+        }
         if (transition != null && desired == nextTrack) return;
         if (transition == null && desired == background.clip) return;
         if (transition != null) StopCoroutine(transition);
@@ -108,11 +113,28 @@ public sealed partial class AudioManager : MonoBehaviour
         transition = StartCoroutine(ChangeBackground(desired));
     }
 
+    public static void PlayIntroOutro()
+    {
+        if (instance != null && instance.musicCatalog != null && instance.activeScene == "Intro")
+            instance.SetBackgroundImmediately(instance.musicCatalog.introducao);
+    }
+
+    private void SetBackgroundImmediately(AudioClip clip)
+    {
+        if (transition != null) StopCoroutine(transition);
+        transition = null;
+        nextTrack = clip;
+        background.Stop();
+        background.clip = clip;
+        background.volume = backgroundGain * AudioVolumeChannel.MusicVolume;
+        if (clip != null) background.Play();
+    }
+
     private AudioClip SceneTrack(string scene)
     {
         switch (scene)
         {
-            case "Intro": case "Splash": case "AvisoInicial": case "Cutscene": return musicCatalog.introducao;
+            case "Splash": case "Cutscene": return musicCatalog.introducao;
             case "Escola": return null; // O sinal e as vozes da escola sao a paisagem sonora desta cena.
             case "MenuPrincipal": return musicCatalog.menu;
             case "CaminhoParaCasa": case "Casa_Manha": return musicCatalog.antesB;
