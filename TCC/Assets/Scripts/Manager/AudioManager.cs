@@ -8,6 +8,12 @@ public sealed partial class AudioManager : MonoBehaviour
     private static AudioManager instance;
     private const string MasterVolumeKey = "MasterVolume";
     private CurraisAudioSettings audioSettings;
+    private CurraisAudioSettings.VolumePorCena sceneVolume;
+
+    private float BackgroundVolume => backgroundGain * AudioVolumeChannel.MusicVolume * (sceneVolume?.trilhaPrincipal ?? 1f);
+    private float RadioVolume => 0.65f * AudioVolumeChannel.MusicVolume * (sceneVolume?.radio ?? 1f);
+    private float MomentVolume => momentGain * AudioVolumeChannel.MusicVolume * (sceneVolume?.VolumeTrilhaEspecial(activeMoment) ?? 1f);
+    private float EffectVolume(string name) => sceneVolume?.VolumeEfeito(name) ?? 1f;
 
     public static float MasterVolume => Mathf.Clamp01(PlayerPrefs.GetFloat(MasterVolumeKey, 1f));
 
@@ -83,7 +89,7 @@ public sealed partial class AudioManager : MonoBehaviour
         else if (clip != null && (!source.isPlaying || source.clip != clip))
         {
             source.clip = clip;
-            source.volume = 0.65f * AudioVolumeChannel.MusicVolume;
+            source.volume = instance.RadioVolume;
             source.Play();
         }
     }
@@ -112,10 +118,11 @@ public sealed partial class AudioManager : MonoBehaviour
     private void OnSceneLoaded(Scene scene, LoadSceneMode mode)
     {
         if (mode == LoadSceneMode.Additive) return;
+        activeScene = scene.name;
+        sceneVolume = audioSettings?.BuscarCena(activeScene);
         ChangeAmbience(scene);
         radio.Stop();
         radio.clip = null;
-        activeScene = scene.name;
         activeMoment = null;
         moment.Stop();
         moment.clip = null;
@@ -159,7 +166,7 @@ public sealed partial class AudioManager : MonoBehaviour
         background.Stop();
         background.loop = loop;
         background.clip = clip;
-        background.volume = backgroundGain * AudioVolumeChannel.MusicVolume;
+        background.volume = BackgroundVolume;
         if (clip != null) background.Play();
     }
 
@@ -196,20 +203,20 @@ public sealed partial class AudioManager : MonoBehaviour
         if (next != null) background.Play();
         for (float t = 0; t < 0.7f; t += Time.unscaledDeltaTime)
         {
-            background.volume = Mathf.Lerp(0f, backgroundGain * AudioVolumeChannel.MusicVolume, t / 0.7f);
+            background.volume = Mathf.Lerp(0f, BackgroundVolume, t / 0.7f);
             yield return null;
         }
-        background.volume = backgroundGain * AudioVolumeChannel.MusicVolume;
+        background.volume = BackgroundVolume;
         transition = null;
     }
 
     private void UpdateMusic()
     {
-        radio.volume = 0.65f * AudioVolumeChannel.MusicVolume;
+        radio.volume = RadioVolume;
         if (background != null && transition == null)
-            background.volume = backgroundGain * AudioVolumeChannel.MusicVolume * (moment.isPlaying || RadioPlaying ? 0.22f : 1f);
+            background.volume = BackgroundVolume * (moment.isPlaying || RadioPlaying ? 0.22f : 1f);
         if (moment != null && moment.isPlaying)
-            moment.volume = momentGain * AudioVolumeChannel.MusicVolume;
+            moment.volume = MomentVolume;
     }
 
     public static void PlayMoment(string name)
@@ -249,7 +256,7 @@ public sealed partial class AudioManager : MonoBehaviour
         activeMoment = name;
         moment.Stop();
         moment.clip = clip;
-        moment.volume = momentGain * AudioVolumeChannel.MusicVolume;
+        moment.volume = MomentVolume;
         moment.Play();
     }
 }

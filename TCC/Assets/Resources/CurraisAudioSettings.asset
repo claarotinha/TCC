@@ -13,3 +13,1444 @@ MonoBehaviour:
   m_Name: CurraisAudioSettings
   m_EditorClassIdentifier: Assembly-CSharp::CurraisAudioSettings
   volumeGeralDoJogo: 0.7
+  volumesPorCena:
+  - cena: _Boot
+    trilhaPrincipal: 1
+    radio: 1
+    volumeDosEfeitos: 1
+    trilhasEspeciais: []
+    efeitos:
+    - som: abrirBau
+      volume: 1
+    - som: agua
+      volume: 1
+    - som: aguaEstrada
+      volume: 1
+    - som: arvore
+      volume: 1
+    - som: arvoreEstrada
+      volume: 1
+    - som: aveAmbiente
+      volume: 1
+    - som: bau
+      volume: 1
+    - som: bento
+      volume: 1
+    - som: blop
+      volume: 1
+    - som: bola
+      volume: 1
+    - som: botao
+      volume: 1
+    - som: cadeado
+      volume: 1
+    - som: caixa
+      volume: 1
+    - som: chave
+      volume: 1
+    - som: choro
+      volume: 1
+    - som: clique
+      volume: 1
+    - som: comer
+      volume: 1
+    - som: corrida
+      volume: 1
+    - som: criancaCidade
+      volume: 1
+    - som: criancas
+      volume: 1
+    - som: criancasBrincando
+      volume: 1
+    - som: erroCombinacao
+      volume: 1
+    - som: escrita
+      volume: 1
+    - som: espelho
+      volume: 1
+    - som: estilingue
+      volume: 1
+    - som: faca
+      volume: 1
+    - som: folhaNova
+      volume: 1
+    - som: folhas
+      volume: 1
+    - som: folhaVelha
+      volume: 1
+    - som: fotografia
+      volume: 1
+    - som: galho
+      volume: 1
+    - som: giz
+      volume: 1
+    - som: guardas
+      volume: 1
+    - som: inventarioCombinar
+      volume: 1
+    - som: inventarioErro
+      volume: 1
+    - som: lavagem
+      volume: 1
+    - som: murmuro
+      volume: 1
+    - som: passaro
+      volume: 1
+    - som: passos
+      volume: 1
+    - som: porco
+      volume: 1
+    - som: porco2
+      volume: 1
+    - som: porta
+      volume: 1
+    - som: senha
+      volume: 1
+    - som: sino
+      volume: 1
+    - som: tosse
+      volume: 1
+    - som: tosseMulher
+      volume: 1
+    - som: vento
+      volume: 1
+    - som: voz
+      volume: 1
+  - cena: Intro
+    trilhaPrincipal: 1
+    radio: 1
+    volumeDosEfeitos: 1
+    trilhasEspeciais: []
+    efeitos:
+    - som: abrirBau
+      volume: 1
+    - som: agua
+      volume: 1
+    - som: aguaEstrada
+      volume: 1
+    - som: arvore
+      volume: 1
+    - som: arvoreEstrada
+      volume: 1
+    - som: aveAmbiente
+      volume: 1
+    - som: bau
+      volume: 1
+    - som: bento
+      volume: 1
+    - som: blop
+      volume: 1
+    - som: bola
+      volume: 1
+    - som: botao
+      volume: 1
+    - som: cadeado
+      volume: 1
+    - som: caixa
+      volume: 1
+    - som: chave
+      volume: 1
+    - som: choro
+      volume: 1
+    - som: clique
+      volume: 1
+    - som: comer
+      volume: 1
+    - som: corrida
+      volume: 1
+    - som: criancaCidade
+      volume: 1
+    - som: criancas
+      volume: 1
+    - som: criancasBrincando
+      volume: 1
+    - som: erroCombinacao
+      volume: 1
+    - som: escrita
+      volume: 1
+    - som: espelho
+      volume: 1
+    - som: estilingue
+      volume: 1
+    - som: faca
+      volume: 1
+    - som: folhaNova
+      volume: 1
+    - som: folhas
+      volume: 1
+    - som: folhaVelha
+      volume: 1
+    - som: fotografia
+      volume: 1
+    - som: galho
+      volume: 1
+    - som: giz
+      volume: 1
+    - som: guardas
+      volume: 1
+    - som: inventarioCombinar
+      volume: 1
+    - som: inventarioErro
+      volume: 1
+    - som: lavagem
+      volume: 1
+    - som: murmuro
+      volume: 1
+    - som: passaro
+      volume: 1
+    - som: passos
+      volume: 1
+    - som: porco
+      volume: 1
+    - som: porco2
+      volume: 1
+    - som: porta
+      volume: 1
+    - som: senha
+      volume: 1
+    - som: sino
+      volume: 1
+    - som: tosse
+      volume: 1
+    - som: tosseMulher
+      volume: 1
+    - som: vento
+      volume: 1
+    - som: voz
+      volume: 1
+  - cena: Splash
+    trilhaPrincipal: 1
+    radio: 1
+    volumeDosEfeitos: 1
+    trilhasEspeciais: []
+    efeitos:
+    - som: abrirBau
+      volume: 1
+    - som: agua
+      volume: 1
+    - som: aguaEstrada
+      volume: 1
+    - som: arvore
+      volume: 1
+    - som: arvoreEstrada
+      volume: 1
+    - som: aveAmbiente
+      volume: 1
+    - som: bau
+      volume: 1
+    - som: bento
+      volume: 1
+    - som: blop
+      volume: 1
+    - som: bola
+      volume: 1
+    - som: botao
+      volume: 1
+    - som: cadeado
+      volume: 1
+    - som: caixa
+      volume: 1
+    - som: chave
+      volume: 1
+    - som: choro
+      volume: 1
+    - som: clique
+      volume: 1
+    - som: comer
+      volume: 1
+    - som: corrida
+      volume: 1
+    - som: criancaCidade
+      volume: 1
+    - som: criancas
+      volume: 1
+    - som: criancasBrincando
+      volume: 1
+    - som: erroCombinacao
+      volume: 1
+    - som: escrita
+      volume: 1
+    - som: espelho
+      volume: 1
+    - som: estilingue
+      volume: 1
+    - som: faca
+      volume: 1
+    - som: folhaNova
+      volume: 1
+    - som: folhas
+      volume: 1
+    - som: folhaVelha
+      volume: 1
+    - som: fotografia
+      volume: 1
+    - som: galho
+      volume: 1
+    - som: giz
+      volume: 1
+    - som: guardas
+      volume: 1
+    - som: inventarioCombinar
+      volume: 1
+    - som: inventarioErro
+      volume: 1
+    - som: lavagem
+      volume: 1
+    - som: murmuro
+      volume: 1
+    - som: passaro
+      volume: 1
+    - som: passos
+      volume: 1
+    - som: porco
+      volume: 1
+    - som: porco2
+      volume: 1
+    - som: porta
+      volume: 1
+    - som: senha
+      volume: 1
+    - som: sino
+      volume: 1
+    - som: tosse
+      volume: 1
+    - som: tosseMulher
+      volume: 1
+    - som: vento
+      volume: 1
+    - som: voz
+      volume: 1
+  - cena: MenuPrincipal
+    trilhaPrincipal: 1
+    radio: 1
+    volumeDosEfeitos: 1
+    trilhasEspeciais: []
+    efeitos:
+    - som: abrirBau
+      volume: 1
+    - som: agua
+      volume: 1
+    - som: aguaEstrada
+      volume: 1
+    - som: arvore
+      volume: 1
+    - som: arvoreEstrada
+      volume: 1
+    - som: aveAmbiente
+      volume: 1
+    - som: bau
+      volume: 1
+    - som: bento
+      volume: 1
+    - som: blop
+      volume: 1
+    - som: bola
+      volume: 1
+    - som: botao
+      volume: 1
+    - som: cadeado
+      volume: 1
+    - som: caixa
+      volume: 1
+    - som: chave
+      volume: 1
+    - som: choro
+      volume: 1
+    - som: clique
+      volume: 1
+    - som: comer
+      volume: 1
+    - som: corrida
+      volume: 1
+    - som: criancaCidade
+      volume: 1
+    - som: criancas
+      volume: 1
+    - som: criancasBrincando
+      volume: 1
+    - som: erroCombinacao
+      volume: 1
+    - som: escrita
+      volume: 1
+    - som: espelho
+      volume: 1
+    - som: estilingue
+      volume: 1
+    - som: faca
+      volume: 1
+    - som: folhaNova
+      volume: 1
+    - som: folhas
+      volume: 1
+    - som: folhaVelha
+      volume: 1
+    - som: fotografia
+      volume: 1
+    - som: galho
+      volume: 1
+    - som: giz
+      volume: 1
+    - som: guardas
+      volume: 1
+    - som: inventarioCombinar
+      volume: 1
+    - som: inventarioErro
+      volume: 1
+    - som: lavagem
+      volume: 1
+    - som: murmuro
+      volume: 1
+    - som: passaro
+      volume: 1
+    - som: passos
+      volume: 1
+    - som: porco
+      volume: 1
+    - som: porco2
+      volume: 1
+    - som: porta
+      volume: 1
+    - som: senha
+      volume: 1
+    - som: sino
+      volume: 1
+    - som: tosse
+      volume: 1
+    - som: tosseMulher
+      volume: 1
+    - som: vento
+      volume: 1
+    - som: voz
+      volume: 1
+  - cena: AvisoInicial
+    trilhaPrincipal: 1
+    radio: 1
+    volumeDosEfeitos: 1
+    trilhasEspeciais: []
+    efeitos:
+    - som: abrirBau
+      volume: 1
+    - som: agua
+      volume: 1
+    - som: aguaEstrada
+      volume: 1
+    - som: arvore
+      volume: 1
+    - som: arvoreEstrada
+      volume: 1
+    - som: aveAmbiente
+      volume: 1
+    - som: bau
+      volume: 1
+    - som: bento
+      volume: 1
+    - som: blop
+      volume: 1
+    - som: bola
+      volume: 1
+    - som: botao
+      volume: 1
+    - som: cadeado
+      volume: 1
+    - som: caixa
+      volume: 1
+    - som: chave
+      volume: 1
+    - som: choro
+      volume: 1
+    - som: clique
+      volume: 1
+    - som: comer
+      volume: 1
+    - som: corrida
+      volume: 1
+    - som: criancaCidade
+      volume: 1
+    - som: criancas
+      volume: 1
+    - som: criancasBrincando
+      volume: 1
+    - som: erroCombinacao
+      volume: 1
+    - som: escrita
+      volume: 1
+    - som: espelho
+      volume: 1
+    - som: estilingue
+      volume: 1
+    - som: faca
+      volume: 1
+    - som: folhaNova
+      volume: 1
+    - som: folhas
+      volume: 1
+    - som: folhaVelha
+      volume: 1
+    - som: fotografia
+      volume: 1
+    - som: galho
+      volume: 1
+    - som: giz
+      volume: 1
+    - som: guardas
+      volume: 1
+    - som: inventarioCombinar
+      volume: 1
+    - som: inventarioErro
+      volume: 1
+    - som: lavagem
+      volume: 1
+    - som: murmuro
+      volume: 1
+    - som: passaro
+      volume: 1
+    - som: passos
+      volume: 1
+    - som: porco
+      volume: 1
+    - som: porco2
+      volume: 1
+    - som: porta
+      volume: 1
+    - som: senha
+      volume: 1
+    - som: sino
+      volume: 1
+    - som: tosse
+      volume: 1
+    - som: tosseMulher
+      volume: 1
+    - som: vento
+      volume: 1
+    - som: voz
+      volume: 1
+  - cena: Escola
+    trilhaPrincipal: 1
+    radio: 1
+    volumeDosEfeitos: 1
+    trilhasEspeciais: []
+    efeitos:
+    - som: abrirBau
+      volume: 1
+    - som: agua
+      volume: 1
+    - som: aguaEstrada
+      volume: 1
+    - som: arvore
+      volume: 1
+    - som: arvoreEstrada
+      volume: 1
+    - som: aveAmbiente
+      volume: 1
+    - som: bau
+      volume: 1
+    - som: bento
+      volume: 1
+    - som: blop
+      volume: 1
+    - som: bola
+      volume: 1
+    - som: botao
+      volume: 1
+    - som: cadeado
+      volume: 1
+    - som: caixa
+      volume: 1
+    - som: chave
+      volume: 1
+    - som: choro
+      volume: 1
+    - som: clique
+      volume: 1
+    - som: comer
+      volume: 1
+    - som: corrida
+      volume: 1
+    - som: criancaCidade
+      volume: 1
+    - som: criancas
+      volume: 1
+    - som: criancasBrincando
+      volume: 1
+    - som: erroCombinacao
+      volume: 1
+    - som: escrita
+      volume: 1
+    - som: espelho
+      volume: 1
+    - som: estilingue
+      volume: 1
+    - som: faca
+      volume: 1
+    - som: folhaNova
+      volume: 1
+    - som: folhas
+      volume: 1
+    - som: folhaVelha
+      volume: 1
+    - som: fotografia
+      volume: 1
+    - som: galho
+      volume: 1
+    - som: giz
+      volume: 1
+    - som: guardas
+      volume: 1
+    - som: inventarioCombinar
+      volume: 1
+    - som: inventarioErro
+      volume: 1
+    - som: lavagem
+      volume: 1
+    - som: murmuro
+      volume: 1
+    - som: passaro
+      volume: 1
+    - som: passos
+      volume: 1
+    - som: porco
+      volume: 1
+    - som: porco2
+      volume: 1
+    - som: porta
+      volume: 1
+    - som: senha
+      volume: 1
+    - som: sino
+      volume: 1
+    - som: tosse
+      volume: 1
+    - som: tosseMulher
+      volume: 1
+    - som: vento
+      volume: 1
+    - som: voz
+      volume: 1
+  - cena: CaminhoParaCasa
+    trilhaPrincipal: 1
+    radio: 1
+    volumeDosEfeitos: 1
+    trilhasEspeciais: []
+    efeitos:
+    - som: abrirBau
+      volume: 1
+    - som: agua
+      volume: 1
+    - som: aguaEstrada
+      volume: 1
+    - som: arvore
+      volume: 1
+    - som: arvoreEstrada
+      volume: 1
+    - som: aveAmbiente
+      volume: 1
+    - som: bau
+      volume: 1
+    - som: bento
+      volume: 1
+    - som: blop
+      volume: 1
+    - som: bola
+      volume: 1
+    - som: botao
+      volume: 1
+    - som: cadeado
+      volume: 1
+    - som: caixa
+      volume: 1
+    - som: chave
+      volume: 1
+    - som: choro
+      volume: 1
+    - som: clique
+      volume: 1
+    - som: comer
+      volume: 1
+    - som: corrida
+      volume: 1
+    - som: criancaCidade
+      volume: 1
+    - som: criancas
+      volume: 1
+    - som: criancasBrincando
+      volume: 1
+    - som: erroCombinacao
+      volume: 1
+    - som: escrita
+      volume: 1
+    - som: espelho
+      volume: 1
+    - som: estilingue
+      volume: 1
+    - som: faca
+      volume: 1
+    - som: folhaNova
+      volume: 1
+    - som: folhas
+      volume: 1
+    - som: folhaVelha
+      volume: 1
+    - som: fotografia
+      volume: 1
+    - som: galho
+      volume: 1
+    - som: giz
+      volume: 1
+    - som: guardas
+      volume: 1
+    - som: inventarioCombinar
+      volume: 1
+    - som: inventarioErro
+      volume: 1
+    - som: lavagem
+      volume: 1
+    - som: murmuro
+      volume: 1
+    - som: passaro
+      volume: 1
+    - som: passos
+      volume: 1
+    - som: porco
+      volume: 1
+    - som: porco2
+      volume: 1
+    - som: porta
+      volume: 1
+    - som: senha
+      volume: 1
+    - som: sino
+      volume: 1
+    - som: tosse
+      volume: 1
+    - som: tosseMulher
+      volume: 1
+    - som: vento
+      volume: 1
+    - som: voz
+      volume: 1
+  - cena: Casa_Manha
+    trilhaPrincipal: 1
+    radio: 1
+    volumeDosEfeitos: 1
+    trilhasEspeciais: []
+    efeitos:
+    - som: abrirBau
+      volume: 1
+    - som: agua
+      volume: 1
+    - som: aguaEstrada
+      volume: 1
+    - som: arvore
+      volume: 1
+    - som: arvoreEstrada
+      volume: 1
+    - som: aveAmbiente
+      volume: 1
+    - som: bau
+      volume: 1
+    - som: bento
+      volume: 1
+    - som: blop
+      volume: 1
+    - som: bola
+      volume: 1
+    - som: botao
+      volume: 1
+    - som: cadeado
+      volume: 1
+    - som: caixa
+      volume: 1
+    - som: chave
+      volume: 1
+    - som: choro
+      volume: 1
+    - som: clique
+      volume: 1
+    - som: comer
+      volume: 1
+    - som: corrida
+      volume: 1
+    - som: criancaCidade
+      volume: 1
+    - som: criancas
+      volume: 1
+    - som: criancasBrincando
+      volume: 1
+    - som: erroCombinacao
+      volume: 1
+    - som: escrita
+      volume: 1
+    - som: espelho
+      volume: 1
+    - som: estilingue
+      volume: 1
+    - som: faca
+      volume: 1
+    - som: folhaNova
+      volume: 1
+    - som: folhas
+      volume: 1
+    - som: folhaVelha
+      volume: 1
+    - som: fotografia
+      volume: 1
+    - som: galho
+      volume: 1
+    - som: giz
+      volume: 1
+    - som: guardas
+      volume: 1
+    - som: inventarioCombinar
+      volume: 1
+    - som: inventarioErro
+      volume: 1
+    - som: lavagem
+      volume: 1
+    - som: murmuro
+      volume: 1
+    - som: passaro
+      volume: 1
+    - som: passos
+      volume: 1
+    - som: porco
+      volume: 1
+    - som: porco2
+      volume: 1
+    - som: porta
+      volume: 1
+    - som: senha
+      volume: 1
+    - som: sino
+      volume: 1
+    - som: tosse
+      volume: 1
+    - som: tosseMulher
+      volume: 1
+    - som: vento
+      volume: 1
+    - som: voz
+      volume: 1
+  - cena: Quartinho
+    trilhaPrincipal: 1
+    radio: 1
+    volumeDosEfeitos: 1
+    trilhasEspeciais: []
+    efeitos:
+    - som: abrirBau
+      volume: 1
+    - som: agua
+      volume: 1
+    - som: aguaEstrada
+      volume: 1
+    - som: arvore
+      volume: 1
+    - som: arvoreEstrada
+      volume: 1
+    - som: aveAmbiente
+      volume: 1
+    - som: bau
+      volume: 1
+    - som: bento
+      volume: 1
+    - som: blop
+      volume: 1
+    - som: bola
+      volume: 1
+    - som: botao
+      volume: 1
+    - som: cadeado
+      volume: 1
+    - som: caixa
+      volume: 1
+    - som: chave
+      volume: 1
+    - som: choro
+      volume: 1
+    - som: clique
+      volume: 1
+    - som: comer
+      volume: 1
+    - som: corrida
+      volume: 1
+    - som: criancaCidade
+      volume: 1
+    - som: criancas
+      volume: 1
+    - som: criancasBrincando
+      volume: 1
+    - som: erroCombinacao
+      volume: 1
+    - som: escrita
+      volume: 1
+    - som: espelho
+      volume: 1
+    - som: estilingue
+      volume: 1
+    - som: faca
+      volume: 1
+    - som: folhaNova
+      volume: 1
+    - som: folhas
+      volume: 1
+    - som: folhaVelha
+      volume: 1
+    - som: fotografia
+      volume: 1
+    - som: galho
+      volume: 1
+    - som: giz
+      volume: 1
+    - som: guardas
+      volume: 1
+    - som: inventarioCombinar
+      volume: 1
+    - som: inventarioErro
+      volume: 1
+    - som: lavagem
+      volume: 1
+    - som: murmuro
+      volume: 1
+    - som: passaro
+      volume: 1
+    - som: passos
+      volume: 1
+    - som: porco
+      volume: 1
+    - som: porco2
+      volume: 1
+    - som: porta
+      volume: 1
+    - som: senha
+      volume: 1
+    - som: sino
+      volume: 1
+    - som: tosse
+      volume: 1
+    - som: tosseMulher
+      volume: 1
+    - som: vento
+      volume: 1
+    - som: voz
+      volume: 1
+  - cena: Seca
+    trilhaPrincipal: 1
+    radio: 1
+    volumeDosEfeitos: 1
+    trilhasEspeciais: []
+    efeitos:
+    - som: abrirBau
+      volume: 1
+    - som: agua
+      volume: 1
+    - som: aguaEstrada
+      volume: 1
+    - som: arvore
+      volume: 1
+    - som: arvoreEstrada
+      volume: 1
+    - som: aveAmbiente
+      volume: 1
+    - som: bau
+      volume: 1
+    - som: bento
+      volume: 1
+    - som: blop
+      volume: 1
+    - som: bola
+      volume: 1
+    - som: botao
+      volume: 1
+    - som: cadeado
+      volume: 1
+    - som: caixa
+      volume: 1
+    - som: chave
+      volume: 1
+    - som: choro
+      volume: 1
+    - som: clique
+      volume: 1
+    - som: comer
+      volume: 1
+    - som: corrida
+      volume: 1
+    - som: criancaCidade
+      volume: 1
+    - som: criancas
+      volume: 1
+    - som: criancasBrincando
+      volume: 1
+    - som: erroCombinacao
+      volume: 1
+    - som: escrita
+      volume: 1
+    - som: espelho
+      volume: 1
+    - som: estilingue
+      volume: 1
+    - som: faca
+      volume: 1
+    - som: folhaNova
+      volume: 1
+    - som: folhas
+      volume: 1
+    - som: folhaVelha
+      volume: 1
+    - som: fotografia
+      volume: 1
+    - som: galho
+      volume: 1
+    - som: giz
+      volume: 1
+    - som: guardas
+      volume: 1
+    - som: inventarioCombinar
+      volume: 1
+    - som: inventarioErro
+      volume: 1
+    - som: lavagem
+      volume: 1
+    - som: murmuro
+      volume: 1
+    - som: passaro
+      volume: 1
+    - som: passos
+      volume: 1
+    - som: porco
+      volume: 1
+    - som: porco2
+      volume: 1
+    - som: porta
+      volume: 1
+    - som: senha
+      volume: 1
+    - som: sino
+      volume: 1
+    - som: tosse
+      volume: 1
+    - som: tosseMulher
+      volume: 1
+    - som: vento
+      volume: 1
+    - som: voz
+      volume: 1
+  - cena: Cutscene
+    trilhaPrincipal: 1
+    radio: 1
+    volumeDosEfeitos: 1
+    trilhasEspeciais: []
+    efeitos:
+    - som: abrirBau
+      volume: 1
+    - som: agua
+      volume: 1
+    - som: aguaEstrada
+      volume: 1
+    - som: arvore
+      volume: 1
+    - som: arvoreEstrada
+      volume: 1
+    - som: aveAmbiente
+      volume: 1
+    - som: bau
+      volume: 1
+    - som: bento
+      volume: 1
+    - som: blop
+      volume: 1
+    - som: bola
+      volume: 1
+    - som: botao
+      volume: 1
+    - som: cadeado
+      volume: 1
+    - som: caixa
+      volume: 1
+    - som: chave
+      volume: 1
+    - som: choro
+      volume: 1
+    - som: clique
+      volume: 1
+    - som: comer
+      volume: 1
+    - som: corrida
+      volume: 1
+    - som: criancaCidade
+      volume: 1
+    - som: criancas
+      volume: 1
+    - som: criancasBrincando
+      volume: 1
+    - som: erroCombinacao
+      volume: 1
+    - som: escrita
+      volume: 1
+    - som: espelho
+      volume: 1
+    - som: estilingue
+      volume: 1
+    - som: faca
+      volume: 1
+    - som: folhaNova
+      volume: 1
+    - som: folhas
+      volume: 1
+    - som: folhaVelha
+      volume: 1
+    - som: fotografia
+      volume: 1
+    - som: galho
+      volume: 1
+    - som: giz
+      volume: 1
+    - som: guardas
+      volume: 1
+    - som: inventarioCombinar
+      volume: 1
+    - som: inventarioErro
+      volume: 1
+    - som: lavagem
+      volume: 1
+    - som: murmuro
+      volume: 1
+    - som: passaro
+      volume: 1
+    - som: passos
+      volume: 1
+    - som: porco
+      volume: 1
+    - som: porco2
+      volume: 1
+    - som: porta
+      volume: 1
+    - som: senha
+      volume: 1
+    - som: sino
+      volume: 1
+    - som: tosse
+      volume: 1
+    - som: tosseMulher
+      volume: 1
+    - som: vento
+      volume: 1
+    - som: voz
+      volume: 1
+  - cena: Estrada
+    trilhaPrincipal: 1
+    radio: 1
+    volumeDosEfeitos: 1
+    trilhasEspeciais:
+    - som: fogueira
+      volume: 1
+    - som: captura
+      volume: 1
+    efeitos:
+    - som: abrirBau
+      volume: 1
+    - som: agua
+      volume: 1
+    - som: aguaEstrada
+      volume: 1
+    - som: arvore
+      volume: 1
+    - som: arvoreEstrada
+      volume: 1
+    - som: aveAmbiente
+      volume: 1
+    - som: bau
+      volume: 1
+    - som: bento
+      volume: 1
+    - som: blop
+      volume: 1
+    - som: bola
+      volume: 1
+    - som: botao
+      volume: 1
+    - som: cadeado
+      volume: 1
+    - som: caixa
+      volume: 1
+    - som: chave
+      volume: 1
+    - som: choro
+      volume: 1
+    - som: clique
+      volume: 1
+    - som: comer
+      volume: 1
+    - som: corrida
+      volume: 1
+    - som: criancaCidade
+      volume: 1
+    - som: criancas
+      volume: 1
+    - som: criancasBrincando
+      volume: 1
+    - som: erroCombinacao
+      volume: 1
+    - som: escrita
+      volume: 1
+    - som: espelho
+      volume: 1
+    - som: estilingue
+      volume: 1
+    - som: faca
+      volume: 1
+    - som: folhaNova
+      volume: 1
+    - som: folhas
+      volume: 1
+    - som: folhaVelha
+      volume: 1
+    - som: fotografia
+      volume: 1
+    - som: galho
+      volume: 1
+    - som: giz
+      volume: 1
+    - som: guardas
+      volume: 1
+    - som: inventarioCombinar
+      volume: 1
+    - som: inventarioErro
+      volume: 1
+    - som: lavagem
+      volume: 1
+    - som: murmuro
+      volume: 1
+    - som: passaro
+      volume: 1
+    - som: passos
+      volume: 1
+    - som: porco
+      volume: 1
+    - som: porco2
+      volume: 1
+    - som: porta
+      volume: 1
+    - som: senha
+      volume: 1
+    - som: sino
+      volume: 1
+    - som: tosse
+      volume: 1
+    - som: tosseMulher
+      volume: 1
+    - som: vento
+      volume: 1
+    - som: voz
+      volume: 1
+  - cena: Currais
+    trilhaPrincipal: 1
+    radio: 1
+    volumeDosEfeitos: 1
+    trilhasEspeciais:
+    - som: funeral
+      volume: 1
+    - som: negacao
+      volume: 1
+    efeitos:
+    - som: abrirBau
+      volume: 1
+    - som: agua
+      volume: 1
+    - som: aguaEstrada
+      volume: 1
+    - som: arvore
+      volume: 1
+    - som: arvoreEstrada
+      volume: 1
+    - som: aveAmbiente
+      volume: 1
+    - som: bau
+      volume: 1
+    - som: bento
+      volume: 1
+    - som: blop
+      volume: 1
+    - som: bola
+      volume: 1
+    - som: botao
+      volume: 1
+    - som: cadeado
+      volume: 1
+    - som: caixa
+      volume: 1
+    - som: chave
+      volume: 1
+    - som: choro
+      volume: 1
+    - som: clique
+      volume: 1
+    - som: comer
+      volume: 1
+    - som: corrida
+      volume: 1
+    - som: criancaCidade
+      volume: 1
+    - som: criancas
+      volume: 1
+    - som: criancasBrincando
+      volume: 1
+    - som: erroCombinacao
+      volume: 1
+    - som: escrita
+      volume: 1
+    - som: espelho
+      volume: 1
+    - som: estilingue
+      volume: 1
+    - som: faca
+      volume: 1
+    - som: folhaNova
+      volume: 1
+    - som: folhas
+      volume: 1
+    - som: folhaVelha
+      volume: 1
+    - som: fotografia
+      volume: 1
+    - som: galho
+      volume: 1
+    - som: giz
+      volume: 1
+    - som: guardas
+      volume: 1
+    - som: inventarioCombinar
+      volume: 1
+    - som: inventarioErro
+      volume: 1
+    - som: lavagem
+      volume: 1
+    - som: murmuro
+      volume: 1
+    - som: passaro
+      volume: 1
+    - som: passos
+      volume: 1
+    - som: porco
+      volume: 1
+    - som: porco2
+      volume: 1
+    - som: porta
+      volume: 1
+    - som: senha
+      volume: 1
+    - som: sino
+      volume: 1
+    - som: tosse
+      volume: 1
+    - som: tosseMulher
+      volume: 1
+    - som: vento
+      volume: 1
+    - som: voz
+      volume: 1
+  - cena: epilogo
+    trilhaPrincipal: 1
+    radio: 1
+    volumeDosEfeitos: 1
+    trilhasEspeciais:
+    - som: finalCarta
+      volume: 1
+    - som: finalRuim
+      volume: 1
+    efeitos:
+    - som: abrirBau
+      volume: 1
+    - som: agua
+      volume: 1
+    - som: aguaEstrada
+      volume: 1
+    - som: arvore
+      volume: 1
+    - som: arvoreEstrada
+      volume: 1
+    - som: aveAmbiente
+      volume: 1
+    - som: bau
+      volume: 1
+    - som: bento
+      volume: 1
+    - som: blop
+      volume: 1
+    - som: bola
+      volume: 1
+    - som: botao
+      volume: 1
+    - som: cadeado
+      volume: 1
+    - som: caixa
+      volume: 1
+    - som: chave
+      volume: 1
+    - som: choro
+      volume: 1
+    - som: clique
+      volume: 1
+    - som: comer
+      volume: 1
+    - som: corrida
+      volume: 1
+    - som: criancaCidade
+      volume: 1
+    - som: criancas
+      volume: 1
+    - som: criancasBrincando
+      volume: 1
+    - som: erroCombinacao
+      volume: 1
+    - som: escrita
+      volume: 1
+    - som: espelho
+      volume: 1
+    - som: estilingue
+      volume: 1
+    - som: faca
+      volume: 1
+    - som: folhaNova
+      volume: 1
+    - som: folhas
+      volume: 1
+    - som: folhaVelha
+      volume: 1
+    - som: fotografia
+      volume: 1
+    - som: galho
+      volume: 1
+    - som: giz
+      volume: 1
+    - som: guardas
+      volume: 1
+    - som: inventarioCombinar
+      volume: 1
+    - som: inventarioErro
+      volume: 1
+    - som: lavagem
+      volume: 1
+    - som: murmuro
+      volume: 1
+    - som: passaro
+      volume: 1
+    - som: passos
+      volume: 1
+    - som: porco
+      volume: 1
+    - som: porco2
+      volume: 1
+    - som: porta
+      volume: 1
+    - som: senha
+      volume: 1
+    - som: sino
+      volume: 1
+    - som: tosse
+      volume: 1
+    - som: tosseMulher
+      volume: 1
+    - som: vento
+      volume: 1
+    - som: voz
+      volume: 1

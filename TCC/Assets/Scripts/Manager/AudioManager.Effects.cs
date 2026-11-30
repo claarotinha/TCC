@@ -6,6 +6,7 @@ public sealed partial class AudioManager
     private CurraisEffectsCatalog effectsCatalog;
     private AudioSource oneShots, sceneOneShots, ambience, footsteps;
     private string ambienceName;
+    private string footstepsName;
     private float lastItemSoundTime = -1f;
     private string lastItemSound;
 
@@ -50,7 +51,8 @@ public sealed partial class AudioManager
         AudioClip clip = running ? instance.effectsCatalog.corrida : instance.effectsCatalog.passos;
         if (clip == null || (source.isPlaying && source.clip == clip)) return;
         source.clip = clip;
-        source.volume = 0.28f * AudioVolumeChannel.EffectsVolume;
+        instance.footstepsName = running ? "corrida" : "passos";
+        source.volume = 0.28f * AudioVolumeChannel.EffectsVolume * instance.EffectVolume(instance.footstepsName);
         source.Play();
     }
 
@@ -62,7 +64,7 @@ public sealed partial class AudioManager
         if (clip == null) { Debug.LogWarning("CURRAIS AUDIO: efeito sem AudioClip: " + name); return; }
         AudioSource source = stopOnSceneChange ? instance.sceneOneShots : instance.oneShots;
         source.volume = AudioVolumeChannel.EffectsVolume;
-        source.PlayOneShot(clip, Mathf.Clamp01(gain));
+        source.PlayOneShot(clip, Mathf.Clamp01(gain * instance.EffectVolume(name)));
     }
 
     // Evita o mesmo som duplicado quando dois sistemas notificam a mesma interacao no mesmo frame.
@@ -83,7 +85,7 @@ public sealed partial class AudioManager
         instance.ambienceName = name;
         instance.ambience.Stop();
         instance.ambience.clip = clip;
-        instance.ambience.volume = 0.24f * AudioVolumeChannel.EffectsVolume;
+        instance.ambience.volume = 0.24f * AudioVolumeChannel.EffectsVolume * instance.EffectVolume(name);
         instance.ambience.Play();
     }
 
@@ -97,9 +99,10 @@ public sealed partial class AudioManager
     private void UpdateEffects()
     {
         sceneOneShots.volume = oneShots.volume = AudioVolumeChannel.EffectsVolume;
-        footsteps.volume = 0.28f * AudioVolumeChannel.EffectsVolume;
+        if (footsteps.isPlaying)
+            footsteps.volume = 0.28f * AudioVolumeChannel.EffectsVolume * EffectVolume(footstepsName);
         if (ambience != null && ambience.isPlaying)
-            ambience.volume = 0.24f * AudioVolumeChannel.EffectsVolume;
+            ambience.volume = 0.24f * AudioVolumeChannel.EffectsVolume * EffectVolume(ambienceName);
     }
 
     private AudioClip Resolve(string name)
