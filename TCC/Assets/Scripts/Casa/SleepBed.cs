@@ -252,6 +252,7 @@ public class SleepBed : MonoBehaviour
         SetFadeAlpha(0f);
         sleepingImage.SetActive(false);
         sequencePanel.SetActive(true);
+        if (nextScene == "Seca") AudioManager.FadeForSeca();
         yield return FadeTo(1f);
         sleepingImage.SetActive(true);
 
@@ -261,6 +262,8 @@ public class SleepBed : MonoBehaviour
         yield return WaitUnpaused(Mathf.Max(0f, sleepingImageDuration));
 
         yield return FadeTo(1f);
+
+        if (nextScene == "Seca") yield return WaitUnpaused(0.5f);
 
         GameProgress.Instance.MarkNightCompleted();
 

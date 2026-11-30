@@ -96,6 +96,8 @@ public sealed partial class AudioManager : MonoBehaviour
     private Coroutine transition;
     private AudioClip nextTrack;
     private string activeScene;
+    private Coroutine sleepFade;
+    private float sleepGain = 1f;
     private string activeMoment;
     private float backgroundGain = 0.65f, momentGain = 0.8f;
 
@@ -118,6 +120,9 @@ public sealed partial class AudioManager : MonoBehaviour
     private void OnSceneLoaded(Scene scene, LoadSceneMode mode)
     {
         if (mode == LoadSceneMode.Additive) return;
+        if (sleepFade != null) StopCoroutine(sleepFade);
+        sleepFade = null;
+        sleepGain = 1f;
         activeScene = scene.name;
         sceneVolume = audioSettings?.BuscarCena(activeScene);
         ChangeAmbience(scene);
@@ -128,7 +133,7 @@ public sealed partial class AudioManager : MonoBehaviour
         moment.clip = null;
         if (musicCatalog == null) return;
         AudioClip desired = SceneTrack(scene.name);
-        if (activeScene == "MenuPrincipal" || activeScene == "AvisoInicial")
+        if (activeScene == "MenuPrincipal" || activeScene == "AvisoInicial" || activeScene == "Seca")
         {
             SetBackgroundImmediately(desired);
             return;
@@ -138,6 +143,39 @@ public sealed partial class AudioManager : MonoBehaviour
         if (transition != null) StopCoroutine(transition);
         nextTrack = desired;
         transition = StartCoroutine(ChangeBackground(desired));
+    }
+
+    public static void FadeForSeca()
+    {
+        if (instance == null || instance.sleepFade != null) return;
+        instance.sleepFade = instance.StartCoroutine(instance.FadeSleepingAudio());
+    }
+
+    private IEnumerator FadeSleepingAudio()
+    {
+        const float duration = 2f;
+        float elapsed = 0f;
+        while (elapsed < duration)
+        {
+            if (!UniversalPauseManager.IsPaused)
+                elapsed += Time.unscaledDeltaTime;
+            sleepGain = 1f - Mathf.Clamp01(elapsed / duration);
+            yield return null;
+        }
+        SetBackgroundImmediately(null);
+        radio.Stop();
+        radio.clip = null;
+        sleepFade = null;
+    }
+
+    public static void PlaySecaArrival()
+    {
+        if (instance == null || instance.activeScene != "Seca" || instance.musicCatalog == null) return;
+        AudioClip clip = instance.musicCatalog.seca;
+        if (clip == null || instance.nextTrack == clip) return;
+        if (instance.transition != null) instance.StopCoroutine(instance.transition);
+        instance.nextTrack = clip;
+        instance.transition = instance.StartCoroutine(instance.ChangeBackground(clip, 1.8f));
     }
 
     public static void PlayIntroOutro()
@@ -179,7 +217,6 @@ public sealed partial class AudioManager : MonoBehaviour
             case "Escola": return null; // O sinal e as vozes da escola sao a paisagem sonora desta cena.
             case "MenuPrincipal": return musicCatalog.menu;
             case "CaminhoParaCasa": case "Casa_Manha": case "Quartinho": return musicCatalog.antesB;
-            case "Seca": return musicCatalog.seca;
             case "Estrada": return musicCatalog.estrada;
             case "Currais": return musicCatalog.currais;
             case "epilogo": return null; // O final é decidido pelo EpilogoSceneController.
@@ -187,7 +224,7 @@ public sealed partial class AudioManager : MonoBehaviour
         }
     }
 
-    private IEnumerator ChangeBackground(AudioClip next)
+    private IEnumerator ChangeBackground(AudioClip next, float fadeInSeconds = 0.7f)
     {
         float initial = background.volume;
         for (float t = 0; background.isPlaying && t < 0.5f; t += Time.unscaledDeltaTime)
@@ -200,9 +237,9 @@ public sealed partial class AudioManager : MonoBehaviour
         background.clip = next;
         background.volume = 0f;
         if (next != null) background.Play();
-        for (float t = 0; t < 0.7f; t += Time.unscaledDeltaTime)
+        for (float t = 0; t < fadeInSeconds; t += Time.unscaledDeltaTime)
         {
-            background.volume = Mathf.Lerp(0f, BackgroundVolume, t / 0.7f);
+            background.volume = Mathf.Lerp(0f, BackgroundVolume, t / fadeInSeconds);
             yield return null;
         }
         background.volume = BackgroundVolume;
@@ -211,9 +248,9 @@ public sealed partial class AudioManager : MonoBehaviour
 
     private void UpdateMusic()
     {
-        radio.volume = RadioVolume;
+        radio.volume = RadioVolume * sleepGain;
         if (background != null && transition == null)
-            background.volume = BackgroundVolume * (moment.isPlaying || RadioPlaying ? 0.22f : 1f);
+            background.volume = BackgroundVolume * sleepGain * (moment.isPlaying || RadioPlaying ? 0.22f : 1f);
         if (moment != null && moment.isPlaying)
             moment.volume = MomentVolume;
     }

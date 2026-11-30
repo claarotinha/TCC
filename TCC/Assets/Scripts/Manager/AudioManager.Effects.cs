@@ -50,7 +50,7 @@ public sealed partial class AudioManager
         StopAmbience();
         SetFootsteps(false, false);
         if (scene.name == "Currais") PlayAmbience("murmuro");
-        else if (scene.name == "Seca" || scene.name == "Estrada" || scene.name == "Cutscene")
+        else if (scene.name == "Estrada" || scene.name == "Cutscene")
             PlayAmbience("vento");
         else if (scene.name == "CaminhoParaCasa") PlayAmbience("criancaCidade");
     }

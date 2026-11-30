@@ -96,6 +96,11 @@ public class SecaOpeningDialogue : MonoBehaviour
             mariquinha.SetActive(true);
         }
         if (sleepSequence != null) yield return sleepSequence.ShowArrivalCard();
+        else
+        {
+            AudioManager.PlayAmbience("vento");
+            AudioManager.PlaySecaArrival();
+        }
 
         dialogueUI.SetActive(true);
         dialoguePanel.SetActive(true);
