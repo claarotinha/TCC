@@ -50,8 +50,8 @@ public class SecaRoomExit : MonoBehaviour
         }
         confirmPanel.SetActive(false);
         salaCozinha.SetActive(false);
-        yesButton.onClick.AddListener(EnterKitchen);
-        noButton.onClick.AddListener(CloseConfirmation);
+        AudioManager.BindMenuButton(yesButton, EnterKitchen);
+        AudioManager.BindMenuButton(noButton, CloseConfirmation);
     }
 
     private void Update()
@@ -137,8 +137,8 @@ public class SecaRoomExit : MonoBehaviour
     {
         if (examineObject != null) examineObject.Opened -= OpenConfirmation;
         if (returnDoor != null) returnDoor.Opened -= OpenReturnConfirmation;
-        if (yesButton != null) yesButton.onClick.RemoveListener(EnterKitchen);
-        if (noButton != null) noButton.onClick.RemoveListener(CloseConfirmation);
+        if (yesButton != null) AudioManager.UnbindMenuButton(yesButton, EnterKitchen);
+        if (noButton != null) AudioManager.UnbindMenuButton(noButton, CloseConfirmation);
         if (openedPanel == confirmPanel) openedPanel = null;
     }
 }

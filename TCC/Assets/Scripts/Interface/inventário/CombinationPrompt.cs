@@ -145,8 +145,8 @@ public class CombinationPrompt : MonoBehaviour
 
         yesButton.onClick.RemoveAllListeners();
         noButton.onClick.RemoveAllListeners();
-        yesButton.onClick.AddListener(Confirm);
-        noButton.onClick.AddListener(Close);
+        AudioManager.BindMenuButton(yesButton, Confirm);
+        AudioManager.BindMenuButton(noButton, Close);
 
         combinePanel.SetActive(true);
     }

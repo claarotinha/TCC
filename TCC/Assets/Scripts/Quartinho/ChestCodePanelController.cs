@@ -80,8 +80,8 @@ public class ChestCodePanelController : MonoBehaviour
             downButtons[i].onClick.AddListener(downActions[i]);
         }
 
-        confirmButton.onClick.AddListener(TryCode);
-        cancelButton.onClick.AddListener(Close);
+        AudioManager.BindMenuButton(confirmButton, TryCode);
+        AudioManager.BindMenuButton(cancelButton, Close);
 
         ResetDigits();
     }
@@ -234,10 +234,10 @@ public class ChestCodePanelController : MonoBehaviour
             }
 
             if (confirmButton != null)
-                confirmButton.onClick.RemoveListener(TryCode);
+                AudioManager.UnbindMenuButton(confirmButton, TryCode);
 
             if (cancelButton != null)
-                cancelButton.onClick.RemoveListener(Close);
+                AudioManager.UnbindMenuButton(cancelButton, Close);
         }
 
         if (Instance == this)

@@ -104,8 +104,8 @@ public class SleepBed : MonoBehaviour
         confirmPanel.SetActive(false);
         sequencePanel.SetActive(false);
 
-        yesButton.onClick.AddListener(ConfirmSleep);
-        noButton.onClick.AddListener(DeclineReading);
+        AudioManager.BindMenuButton(yesButton, ConfirmSleep);
+        AudioManager.BindMenuButton(noButton, DeclineReading);
         closeReadingButton.onClick.AddListener(CloseReading);
         readingDiaryPanel.SetActive(false);
         readingPose.gameObject.SetActive(false);
@@ -353,9 +353,9 @@ public class SleepBed : MonoBehaviour
         if (closeReadingButton != null)
             closeReadingButton.onClick.RemoveListener(CloseReading);
         if (yesButton != null)
-            yesButton.onClick.RemoveListener(ConfirmSleep);
+            AudioManager.UnbindMenuButton(yesButton, ConfirmSleep);
 
         if (noButton != null)
-            noButton.onClick.RemoveListener(DeclineReading);
+            AudioManager.UnbindMenuButton(noButton, DeclineReading);
     }
 }

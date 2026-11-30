@@ -68,8 +68,8 @@ public class CollectPrompt : MonoBehaviour
         yesButton.onClick.RemoveAllListeners();
         noButton.onClick.RemoveAllListeners();
 
-        yesButton.onClick.AddListener(Confirm);
-        noButton.onClick.AddListener(Cancel);
+        AudioManager.BindMenuButton(yesButton, Confirm);
+        AudioManager.BindMenuButton(noButton, Cancel);
 
         examining = !alreadyExamined && !examinedItems.Contains(item);
         if (examining)
@@ -161,9 +161,9 @@ public class CollectPrompt : MonoBehaviour
             "Galho" => "galho",
             "Galhos secos" or "Galhos de alecrim" or "Folhas secas" or "Planta medicinal" => "folhas",
             "Chave do quartinho" => "chave",
-            _ => "botao"
+            _ => null
         };
-        AudioManager.PlayItem(efeito, efeito == "botao" ? 0.35f : 0.65f);
+        if (efeito != null) AudioManager.PlayItem(efeito, 0.65f);
 
         Action callback = onCollected;
         Close();

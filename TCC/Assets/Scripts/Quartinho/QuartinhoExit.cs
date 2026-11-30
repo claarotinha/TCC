@@ -40,14 +40,14 @@ public class QuartinhoExit : MonoBehaviour
     {
         if (yesButton != null)
         {
-            yesButton.onClick.RemoveListener(ReturnHome);
-            yesButton.onClick.AddListener(ReturnHome);
+            AudioManager.UnbindMenuButton(yesButton, ReturnHome);
+            AudioManager.BindMenuButton(yesButton, ReturnHome);
         }
 
         if (noButton != null)
         {
-            noButton.onClick.RemoveListener(Close);
-            noButton.onClick.AddListener(Close);
+            AudioManager.UnbindMenuButton(noButton, Close);
+            AudioManager.BindMenuButton(noButton, Close);
         }
     }
 
@@ -102,10 +102,10 @@ public class QuartinhoExit : MonoBehaviour
     {
         if (yesButton != null)
         {
-            yesButton.onClick.RemoveListener(ReturnHome);
+            AudioManager.UnbindMenuButton(yesButton, ReturnHome);
         }
         if (noButton != null)
-            noButton.onClick.RemoveListener(Close);
+            AudioManager.UnbindMenuButton(noButton, Close);
 
         if (openedPanel == exitPanel)
             openedPanel = null;

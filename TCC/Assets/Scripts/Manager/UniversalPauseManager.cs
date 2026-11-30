@@ -72,19 +72,19 @@ public class UniversalPauseManager : MonoBehaviour
         pauseWindow.SetActive(true);
 
         if (resumeButton != null)
-            resumeButton.onClick.AddListener(ResumeGame);
+            AudioManager.BindMenuButton(resumeButton, ResumeGame);
 
         if (diaryButton != null)
-            diaryButton.onClick.AddListener(OpenDiary);
+            AudioManager.BindMenuButton(diaryButton, OpenDiary);
 
         if (soundButton != null)
-            soundButton.onClick.AddListener(OpenSound);
+            AudioManager.BindMenuButton(soundButton, OpenSound);
 
         if (controlsButton != null)
-            controlsButton.onClick.AddListener(OpenControls);
+            AudioManager.BindMenuButton(controlsButton, OpenControls);
 
         if (mainMenuButton != null)
-            mainMenuButton.onClick.AddListener(GoToMainMenu);
+            AudioManager.BindMenuButton(mainMenuButton, GoToMainMenu);
 
         BindBackButtons();
         RefreshButtons();
@@ -98,7 +98,7 @@ public class UniversalPauseManager : MonoBehaviour
         {
             if (button.name != "BackDiaryButton" && button.name != "BackSoundButton" &&
                 button.name != "BackControlsButton") continue;
-            button.onClick.AddListener(BackToPause);
+            AudioManager.BindMenuButton(button, BackToPause);
             backButtons.Add(button);
         }
     }
@@ -113,10 +113,17 @@ public class UniversalPauseManager : MonoBehaviour
         if (!Input.GetKeyDown(KeyCode.Escape))
             return;
 
+        bool estavaPausado = IsPaused;
         if (IsPaused && currentSubpanel != null)
+        {
             BackToPause();
+            AudioManager.PlayMenuButton();
+        }
         else
+        {
             TogglePause();
+            if (IsPaused != estavaPausado) AudioManager.PlayMenuButton();
+        }
     }
 
     private void RefreshButtons()
@@ -278,21 +285,21 @@ public class UniversalPauseManager : MonoBehaviour
     private void OnDestroy()
     {
         foreach (Button button in backButtons)
-            if (button != null) button.onClick.RemoveListener(BackToPause);
+            if (button != null) AudioManager.UnbindMenuButton(button, BackToPause);
         backButtons.Clear();
         if (resumeButton != null)
-            resumeButton.onClick.RemoveListener(ResumeGame);
+            AudioManager.UnbindMenuButton(resumeButton, ResumeGame);
 
         if (diaryButton != null)
-            diaryButton.onClick.RemoveListener(OpenDiary);
+            AudioManager.UnbindMenuButton(diaryButton, OpenDiary);
 
         if (soundButton != null)
-            soundButton.onClick.RemoveListener(OpenSound);
+            AudioManager.UnbindMenuButton(soundButton, OpenSound);
 
         if (controlsButton != null)
-            controlsButton.onClick.RemoveListener(OpenControls);
+            AudioManager.UnbindMenuButton(controlsButton, OpenControls);
 
         if (mainMenuButton != null)
-            mainMenuButton.onClick.RemoveListener(GoToMainMenu);
+            AudioManager.UnbindMenuButton(mainMenuButton, GoToMainMenu);
     }
 }

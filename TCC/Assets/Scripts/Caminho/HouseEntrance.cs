@@ -96,8 +96,8 @@ public class HouseEntrance : MonoBehaviour
         buttonNao.interactable = true;
         buttonSim.onClick.RemoveAllListeners();
         buttonNao.onClick.RemoveAllListeners();
-        buttonSim.onClick.AddListener(ConfirmarEntrada);
-        buttonNao.onClick.AddListener(FecharConfirmacao);
+        AudioManager.BindMenuButton(buttonSim, ConfirmarEntrada);
+        AudioManager.BindMenuButton(buttonNao, FecharConfirmacao);
 
         FitPanelToCanvas();
         confirmPanel.transform.SetAsLastSibling();
@@ -187,8 +187,8 @@ public class HouseEntrance : MonoBehaviour
         if (transitioningDoor == this)
             transitioningDoor = null;
         if (buttonSim != null)
-            buttonSim.onClick.RemoveListener(ConfirmarEntrada);
+            AudioManager.UnbindMenuButton(buttonSim, ConfirmarEntrada);
         if (buttonNao != null)
-            buttonNao.onClick.RemoveListener(FecharConfirmacao);
+            AudioManager.UnbindMenuButton(buttonNao, FecharConfirmacao);
     }
 }

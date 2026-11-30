@@ -129,7 +129,7 @@ public class HiddenPhoto : MonoBehaviour
             current.ClosePhoto();
 
         current = this;
-        AudioManager.PlayItem("fotografia", 0.55f);
+        AudioManager.PlayItem("blop", 0.4f);
 
         ExamineObject.HideCurrentPanel();
         panelImage.sprite = photoSprite;

@@ -25,8 +25,8 @@ public class RadioInteraction : MonoBehaviour
         examine = GetComponent<ExamineObject>();
         examine.Opened += OnExamined;
         if (confirmPanel != null) confirmPanel.SetActive(false);
-        if (yesButton != null) yesButton.onClick.AddListener(TurnOn);
-        if (noButton != null) noButton.onClick.AddListener(TurnOff);
+        if (yesButton != null) AudioManager.BindMenuButton(yesButton, TurnOn);
+        if (noButton != null) AudioManager.BindMenuButton(noButton, TurnOff);
     }
 
     private void OnExamined()
@@ -75,7 +75,6 @@ public class RadioInteraction : MonoBehaviour
     private void TurnOn()
     {
         if (!confirming) return;
-        AudioManager.Play("clique", 0.6f);
         AudioManager.SetRadio(true, radioAudio != null ? radioAudio.clip : null);
         Close();
     }
@@ -83,7 +82,6 @@ public class RadioInteraction : MonoBehaviour
     private void TurnOff()
     {
         if (!confirming) return;
-        AudioManager.Play("clique", 0.6f);
         AudioManager.SetRadio(false);
         Close();
     }
@@ -109,8 +107,8 @@ public class RadioInteraction : MonoBehaviour
     private void OnDestroy()
     {
         if (examine != null) examine.Opened -= OnExamined;
-        if (yesButton != null) yesButton.onClick.RemoveListener(TurnOn);
-        if (noButton != null) noButton.onClick.RemoveListener(TurnOff);
+        if (yesButton != null) AudioManager.UnbindMenuButton(yesButton, TurnOn);
+        if (noButton != null) AudioManager.UnbindMenuButton(noButton, TurnOff);
         if (currentRadio == this) currentRadio = null;
     }
 }

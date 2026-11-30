@@ -7,25 +7,25 @@ public class MenuManager : MonoBehaviour
 
     public void AbrirCreditos()
     {
-        AudioManager.PlayItem("botao", 0.55f);
+        AudioManager.PlayMenuButton();
         painelCreditos.SetActive(true);
     }
 
     public void FecharCreditos()
     {
-        AudioManager.PlayItem("botao", 0.55f);
+        AudioManager.PlayMenuButton();
         painelCreditos.SetActive(false);
     }
 
     public void AbrirConfiguracoes()
     {
-        AudioManager.PlayItem("botao", 0.55f);
+        AudioManager.PlayMenuButton();
         painelConfiguracoes.SetActive(true);
     }
 
     public void FecharConfiguracoes()
     {
-        AudioManager.PlayItem("botao", 0.55f);
+        AudioManager.PlayMenuButton();
         painelConfiguracoes.SetActive(false);
     }
 

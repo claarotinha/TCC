@@ -1,5 +1,7 @@
 using UnityEngine;
 using UnityEngine.SceneManagement;
+using UnityEngine.Events;
+using UnityEngine.UI;
 
 public sealed partial class AudioManager
 {
@@ -9,6 +11,21 @@ public sealed partial class AudioManager
     private string footstepsName;
     private float lastItemSoundTime = -1f;
     private string lastItemSound;
+
+    public static void PlayMenuButton() => PlayItem("botao", 0.55f);
+
+    public static void BindMenuButton(Button button, UnityAction action)
+    {
+        button.onClick.RemoveListener(PlayMenuButton);
+        button.onClick.AddListener(PlayMenuButton);
+        button.onClick.AddListener(action);
+    }
+
+    public static void UnbindMenuButton(Button button, UnityAction action)
+    {
+        button.onClick.RemoveListener(PlayMenuButton);
+        button.onClick.RemoveListener(action);
+    }
 
     private void InitializeEffects()
     {

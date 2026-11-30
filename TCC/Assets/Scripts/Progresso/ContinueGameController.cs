@@ -55,7 +55,7 @@ public class ContinueGameController : MonoBehaviour
             return;
         }
 
-        AudioManager.PlayItem("botao", 0.55f);
+        AudioManager.PlayMenuButton();
         StartCoroutine(LoadCheckpoint(save));
     }
 

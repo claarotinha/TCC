@@ -98,9 +98,9 @@ public class QuartoBaguncaDoor : MonoBehaviour
         if (noText != null)
             noText.text = "Não";
 
-        buttonSim.onClick.AddListener(EntrarNoQuartinho);
+        AudioManager.BindMenuButton(buttonSim, EntrarNoQuartinho);
 
-        buttonNao.onClick.AddListener(FecharConfirmacao);
+        AudioManager.BindMenuButton(buttonNao, FecharConfirmacao);
     }
 
     // Este método será chamado pelo Item Use Target ao receber a chave.
