@@ -153,8 +153,6 @@ public class TutorialManager : MonoBehaviour
     public void ReportCryingBoy()
     {
         if (CurrentStep == TutorialStep.CryingBoy)
-            AudioManager.Play("choro", 0.45f);
-        if (CurrentStep == TutorialStep.CryingBoy)
             SetStep(TutorialStep.Boys);
     }
 
