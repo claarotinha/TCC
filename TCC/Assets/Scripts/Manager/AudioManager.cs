@@ -315,7 +315,8 @@ public sealed partial class AudioManager : MonoBehaviour
     {
         get
         {
-            if (activeMoment == "fogueira" || activeMoment == "espelho" || activeMoment == "captura")
+            if (activeMoment == "fogueira" || activeMoment == "espelho" || activeMoment == "captura" ||
+                UsesSoftMomentTransition(activeMoment))
                 return 1f - momentBlend;
             return moment.isPlaying || RadioPlaying ? 0.22f : 1f;
         }
@@ -338,28 +339,32 @@ public sealed partial class AudioManager : MonoBehaviour
         instance.BeginMoment(name);
     }
 
+    private static bool UsesSoftMomentTransition(string name) =>
+        name == "funeral" || name == "negacao";
+
     public static void StopMoment(string name)
     {
         if (instance == null || instance.activeMoment != name) return;
-        if (name == "fogueira")
+        if (name == "fogueira" || UsesSoftMomentTransition(name))
         {
             if (instance.momentFade != null) instance.StopCoroutine(instance.momentFade);
-            instance.momentFade = instance.StartCoroutine(instance.FadeOutCampfire());
+            instance.momentFade = instance.StartCoroutine(instance.FadeMoment(0f, 1.5f));
             return;
         }
         instance.ClearMoment();
     }
 
-    private IEnumerator FadeOutCampfire()
+    private IEnumerator FadeMoment(float target, float duration)
     {
-        const float duration = 1.5f;
+        float from = momentBlend;
         for (float elapsed = 0f; elapsed < duration; elapsed += Time.unscaledDeltaTime)
         {
-            momentBlend = 1f - elapsed / duration;
+            momentBlend = Mathf.Lerp(from, target, elapsed / duration);
             yield return null;
         }
+        momentBlend = target;
         momentFade = null;
-        ClearMoment();
+        if (target == 0f) ClearMoment();
     }
 
     private void ClearMoment()
@@ -394,12 +399,14 @@ public sealed partial class AudioManager : MonoBehaviour
         if (momentFade != null) StopCoroutine(momentFade);
         momentFade = null;
         activeMoment = name;
-        momentBlend = 1f;
+        bool soft = UsesSoftMomentTransition(name);
+        momentBlend = soft ? 0f : 1f;
         moment.Stop();
         moment.clip = clip;
         moment.volume = name == "espelho"
             ? AudioVolumeChannel.EffectsVolume * EffectVolume("espelho")
-            : MomentVolume;
+            : MomentVolume * momentBlend;
         moment.Play();
+        if (soft) momentFade = StartCoroutine(FadeMoment(1f, 1f));
     }
 }

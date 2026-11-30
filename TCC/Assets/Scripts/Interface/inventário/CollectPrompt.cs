@@ -42,7 +42,9 @@ public class CollectPrompt : MonoBehaviour
         SceneManager.sceneLoaded -= OnSceneLoaded;
     }
 
-    public bool Show(ItemData item, Action afterCollect = null, bool alreadyExamined = false)
+    private bool silentCollection;
+
+    public bool Show(ItemData item, Action afterCollect = null, bool alreadyExamined = false, bool silent = false)
     {
         if (item == null || collectPanel == null ||
             itemImage == null || collectText == null ||
@@ -54,6 +56,7 @@ public class CollectPrompt : MonoBehaviour
 
         if (IsOpen) return false;
 
+        silentCollection = silent;
         pendingItem = item;
         onCollected = afterCollect;
 
@@ -68,7 +71,8 @@ public class CollectPrompt : MonoBehaviour
         yesButton.onClick.RemoveAllListeners();
         noButton.onClick.RemoveAllListeners();
 
-        AudioManager.BindMenuButton(yesButton, Confirm);
+        if (silentCollection) yesButton.onClick.AddListener(Confirm);
+        else AudioManager.BindMenuButton(yesButton, Confirm);
         AudioManager.BindMenuButton(noButton, Cancel);
 
         examining = !alreadyExamined && !examinedItems.Contains(item);
@@ -162,7 +166,7 @@ public class CollectPrompt : MonoBehaviour
             "Galhos secos" or "Galhos de alecrim" or "Folhas secas" or "Planta medicinal" => "folhas",
             _ => null
         };
-        if (efeito != null) AudioManager.PlayItem(efeito, 0.65f);
+        if (!silentCollection && efeito != null) AudioManager.PlayItem(efeito, 0.65f);
 
         Action callback = onCollected;
         Close();

@@ -301,7 +301,7 @@ public partial class EntradaCurrais
 
     private string NomeDaPessoa(string pessoa) => pessoa == "Bento" && !BentoApresentadoPatio
         ? "Trabalhador" : pessoa == "Luzia" && !Dados.curraisLuziaApresentada
-        ? "Mulher" : pessoa == "Raimundo" && !NomeRaimundoConhecido ? "Homem" : pessoa;
+        ? "Mulher" : pessoa == "Raimundo" && !NomeRaimundoConhecido ? "Homem" : pessoa?.Replace(" — pensamento", " (pensamento)");
 
     private IEnumerator ApresentarLuzia(Action continuar)
     {

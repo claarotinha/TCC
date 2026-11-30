@@ -46,7 +46,7 @@ public partial class EntradaCurrais
         diarioRetido.SetActive(retido);
         areaDiarioRetido.enabled = retido && !ViuConversaEntrada("caderno-conferencia");
         areaMesaRevista.enabled = revista;
-        mesaPertences.Atualizar(Dados.curraisItensRetidos);
+        mesaPertences.Atualizar(null);
     }
 
     private void MenuConferenciaRevista()

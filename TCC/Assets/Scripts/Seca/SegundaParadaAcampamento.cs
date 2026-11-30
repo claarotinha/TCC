@@ -260,12 +260,11 @@ public partial class SegundaParada
             (materiaisAcampamento & (1 << indiceMaterial)) != 0 || InventoryManager.Instance == null) return;
         ItemData[] itens = { galhosSecos, folhasSecas, galhosAlecrim };
         CollectPrompt coleta = FindAnyObjectByType<CollectPrompt>();
-        if (coleta != null && coleta.Show(itens[indiceMaterial], () =>
+        if (coleta != null) coleta.Show(itens[indiceMaterial], () =>
         {
             materiaisAcampamento |= 1 << indiceMaterial;
             AtualizarMateriaisAcampamento(); quadro = Time.frameCount; SalvarAcampamento();
-        }, alreadyExamined: true))
-            AudioManager.PlayItem("clique", 0.22f);
+        }, alreadyExamined: true, silent: true);
     }
 
     private bool AcertouMaeAcampamento(Vector3 ponto)

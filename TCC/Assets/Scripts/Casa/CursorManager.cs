@@ -112,9 +112,7 @@ public class CursorManager : MonoBehaviour
         { SetNormal(); return; }
         if (currais != null && currais.PonteiroSobreInteracao(mousePosition))
         {
-            bool jaEstavaComLupa = lupaAtiva;
             SetLupa();
-            if (!jaEstavaComLupa && lupaAtiva) AudioManager.PlayItem("clique", 0.24f);
             return;
         }
         if (jornada != null && jornada.PonteiroSobreInteracao(mousePosition))

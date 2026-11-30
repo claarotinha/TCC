@@ -127,8 +127,14 @@ public class EpilogoSceneController : MonoBehaviour
             yield break;
         }
         dados?.AvaliarFinal();
+        AudioManager.PlayEnding(FinalComCarta);
         int etapa = dados != null ? dados.epilogoEtapa : 0;
         AtivarAmbiente(etapa == 0 ? 0 : 1);
+        if (etapa == 0)
+        {
+            yield return AguardarTempo(0.8f);
+            yield return ChapterCard.Show("retorno-presente");
+        }
         yield return FadePara(0f);
         transitionRunning = false;
 
@@ -305,7 +311,6 @@ public class EpilogoSceneController : MonoBehaviour
     {
         if (finalEncaminhado) return;
         finalEncaminhado = true;
-        AudioManager.PlayEnding(FinalComCarta);
         // Apenas identidade E destino confirmados permitem localizar a carta.
         // Cada caminho mantém os mesmos fatos e pistas do salvamento.
         if (FinalComCarta) aoEncontrarCarta.Invoke();
@@ -368,7 +373,7 @@ public class EpilogoSceneController : MonoBehaviour
         }
         yield return FadePara(1f);
         fadeImage.transform.SetAsFirstSibling();
-        foreach (Fala fala in encerramentoCarta) yield return Dizer(fala);
+        yield return MostrarMensagensFinais(encerramentoCarta);
         FecharDialogo();
         fadeImage.transform.SetAsLastSibling();
         FinalCartaConcluido = true;
@@ -425,7 +430,7 @@ public class EpilogoSceneController : MonoBehaviour
         yield return AguardarTempo(3f);
         yield return DesaparecerFotografia();
         imagemPesquisa.gameObject.SetActive(false);
-        foreach (Fala fala in encerramentoSemNoticias) yield return Dizer(fala);
+        yield return MostrarMensagensFinais(encerramentoSemNoticias);
         FecharDialogo();
         fadeImage.transform.SetAsLastSibling();
         FinalSemNoticiasConcluido = true;
@@ -514,6 +519,19 @@ public class EpilogoSceneController : MonoBehaviour
             yield return null;
         }
         imagemPesquisa.color = cor;
+    }
+
+    private IEnumerator MostrarMensagensFinais(Fala[] mensagens)
+    {
+        FecharDialogo();
+        painelEncerramento.SetActive(true);
+        botaoMenuFinal.gameObject.SetActive(false);
+        foreach (Fala mensagem in mensagens)
+        {
+            textoEncerramento.text = mensagem.texto;
+            yield return AguardarAvanco();
+        }
+        painelEncerramento.SetActive(false);
     }
 
     private IEnumerator EncerramentoComum(bool registrarFinal)

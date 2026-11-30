@@ -127,7 +127,7 @@ public sealed partial class AudioManager
     public static void PlayTyping()
     {
         if (instance == null || instance.typing.clip == null) return;
-        instance.typing.volume = 0.24f * AudioVolumeChannel.EffectsVolume * instance.EffectVolume("giz");
+        instance.typing.volume = 0.65f * AudioVolumeChannel.EffectsVolume * instance.EffectVolume("giz");
         if (!instance.typing.isPlaying) instance.typing.Play();
     }
 
@@ -144,7 +144,7 @@ public sealed partial class AudioManager
         instance.ambienceName = name;
         instance.ambience.Stop();
         instance.ambience.clip = clip;
-        instance.ambience.volume = 0.24f * AudioVolumeChannel.EffectsVolume * instance.EffectVolume(name);
+        instance.ambience.volume = 0.24f * AudioVolumeChannel.EffectsVolume * instance.EffectVolume(name) * instance.BackgroundMix;
         instance.ambience.Play();
     }
 
@@ -159,11 +159,11 @@ public sealed partial class AudioManager
     {
         sceneOneShots.volume = oneShots.volume = AudioVolumeChannel.EffectsVolume;
         if (typing.isPlaying)
-            typing.volume = 0.24f * AudioVolumeChannel.EffectsVolume * EffectVolume("giz");
+            typing.volume = 0.65f * AudioVolumeChannel.EffectsVolume * EffectVolume("giz");
         if (footsteps.isPlaying)
             footsteps.volume = 0.28f * AudioVolumeChannel.EffectsVolume * EffectVolume(footstepsName);
         if (ambience != null && ambience.isPlaying)
-            ambience.volume = 0.24f * AudioVolumeChannel.EffectsVolume * EffectVolume(ambienceName);
+            ambience.volume = 0.24f * AudioVolumeChannel.EffectsVolume * EffectVolume(ambienceName) * BackgroundMix;
     }
 
     private AudioClip Resolve(string name)
