@@ -26,6 +26,7 @@ public class DiaryWithCutscene : MonoBehaviour
     private bool collected = false;
 
     public static bool cutsceneWatched = false;
+    public static bool launchedFromDiary = false;
     public static Vector3 savedPlayerPosition;
     public static string savedSceneName;
 
@@ -109,6 +110,7 @@ public class DiaryWithCutscene : MonoBehaviour
         collectHint.SetActive(false);
 
         SaveCurrentState();
+        launchedFromDiary = true;
         StartCoroutine(PlayCutscene());
     }
 
@@ -134,6 +136,7 @@ public class DiaryWithCutscene : MonoBehaviour
     public static void ReturnToGame()
     {
         cutsceneWatched = true;
+        launchedFromDiary = false;
 
         // Se a cutscene foi aberta diretamente ou o estado está vazio,
         // tenta retornar à cena que continua carregada.
