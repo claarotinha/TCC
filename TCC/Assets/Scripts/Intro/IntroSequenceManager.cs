@@ -16,9 +16,21 @@ public class IntroSequenceManager : MonoBehaviour
     [Header("Próxima Cena")]
     public string nextScene = "CutsceneInicial";
 
+    private bool pulando;
+
     void Start()
     {
         StartCoroutine(PlayIntro());
+    }
+
+    void Update()
+    {
+        if (!pulando && Input.GetKeyDown(KeyCode.Escape))
+        {
+            pulando = true;
+            StopAllCoroutines();
+            SceneManager.LoadScene(nextScene);
+        }
     }
 
     IEnumerator PlayIntro()
