@@ -5,6 +5,7 @@ using UnityEngine;
 using UnityEngine.UI;
 using UnityEngine.SceneManagement;
 using UnityEngine.Video;
+using UnityEngine.InputSystem;
 
 public class SplashManager : MonoBehaviour
 {
@@ -173,7 +174,13 @@ public class SplashManager : MonoBehaviour
     {
         if (leaving) return;
         AtualizarCreditos();
-        if (canSkip && !leaving && Input.GetKeyDown(KeyCode.Escape))
+        bool apertouAtalho = Input.GetKeyDown(KeyCode.Escape) ||
+            Input.GetKeyDown(KeyCode.Space) ||
+            (Keyboard.current != null &&
+             (Keyboard.current.escapeKey.wasPressedThisFrame ||
+              Keyboard.current.spaceKey.wasPressedThisFrame));
+
+        if (canSkip && apertouAtalho)
             PularVideo();
     }
 
