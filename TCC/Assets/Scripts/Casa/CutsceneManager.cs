@@ -1,6 +1,7 @@
 using UnityEngine;
 using System.Collections;
 using UnityEngine.SceneManagement;
+using UnityEngine.InputSystem;
 
 public class CutsceneManager : MonoBehaviour
 {
@@ -15,8 +16,14 @@ public class CutsceneManager : MonoBehaviour
 
     private void Update()
     {
-        if (!pulando && Input.GetKeyDown(KeyCode.Space))
+        bool apertouEspaco = Input.GetKeyDown(KeyCode.Space) ||
+            (Keyboard.current != null && Keyboard.current.spaceKey.wasPressedThisFrame);
+
+        if (!pulando && apertouEspaco)
+        {
+            pulando = true;
             StartCoroutine(FinalizarCutscene());
+        }
     }
 
     private IEnumerator RunCutscene()
@@ -30,10 +37,8 @@ public class CutsceneManager : MonoBehaviour
 
     private IEnumerator FinalizarCutscene()
     {
-        if (pulando)
-            yield break;
-
-        pulando = true;
+        if (!pulando)
+            pulando = true;
 
         // Se foi aberta diretamente no Unity, mantém a cena aberta.
         if (!DiaryWithCutscene.launchedFromDiary)
