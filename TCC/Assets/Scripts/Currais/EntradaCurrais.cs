@@ -1322,7 +1322,7 @@ public partial class EntradaCurrais : MonoBehaviour
         try
         {
             if (animador != null && animador.enabled) animador.SetBool("IsWalking", true);
-            while (tempo < duracao && !pularSeparacao)
+            while (tempo < duracao)
             {
                 if (!PauseHelper.BlockInput() && Time.timeScale > 0f)
                 {
