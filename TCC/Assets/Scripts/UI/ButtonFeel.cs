@@ -1,0 +1,105 @@
+using UnityEngine;
+using UnityEngine.EventSystems;
+using UnityEngine.UI;
+
+/// <summary>
+/// Feedback sutil de escala para botões da interface.
+/// Não altera sprites, cores, navegação ou eventos do Button.
+/// </summary>
+[RequireComponent(typeof(RectTransform))]
+[RequireComponent(typeof(Selectable))]
+public class ButtonFeel : MonoBehaviour, IPointerEnterHandler, IPointerExitHandler,
+    IPointerDownHandler, IPointerUpHandler
+{
+    [SerializeField, Range(1f, 1.12f)] private float hoverScale = 1.045f;
+    [SerializeField, Range(0.8f, 1f)] private float pressedScaleX = 0.94f;
+    [SerializeField, Range(0.8f, 1f)] private float pressedScaleY = 0.90f;
+    [SerializeField, Min(1f)] private float animationSpeed = 18f;
+
+    private RectTransform rectTransform;
+    private Selectable selectable;
+    private Vector3 originalScale;
+    private Vector3 targetScale;
+    private bool pointerInside;
+    private bool pointerPressed;
+
+    private void Awake()
+    {
+        rectTransform = GetComponent<RectTransform>();
+        selectable = GetComponent<Selectable>();
+        originalScale = rectTransform.localScale;
+        targetScale = originalScale;
+    }
+
+    private void Update()
+    {
+        if (rectTransform == null) return;
+
+        rectTransform.localScale = Vector3.Lerp(
+            rectTransform.localScale,
+            targetScale,
+            1f - Mathf.Exp(-animationSpeed * Time.unscaledDeltaTime)
+        );
+    }
+
+    public void OnPointerEnter(PointerEventData eventData)
+    {
+        if (!PodeInteragir()) return;
+        pointerInside = true;
+        AtualizarEscala();
+    }
+
+    public void OnPointerExit(PointerEventData eventData)
+    {
+        pointerInside = false;
+        pointerPressed = false;
+        AtualizarEscala();
+    }
+
+    public void OnPointerDown(PointerEventData eventData)
+    {
+        if (!PodeInteragir()) return;
+        pointerPressed = true;
+        AtualizarEscala();
+    }
+
+    public void OnPointerUp(PointerEventData eventData)
+    {
+        pointerPressed = false;
+        AtualizarEscala();
+    }
+
+    private bool PodeInteragir()
+    {
+        return selectable != null && selectable.IsInteractable();
+    }
+
+    private void AtualizarEscala()
+    {
+        if (pointerPressed && PodeInteragir())
+        {
+            targetScale = new Vector3(
+                originalScale.x * pressedScaleX,
+                originalScale.y * pressedScaleY,
+                originalScale.z
+            );
+        }
+        else if (pointerInside && PodeInteragir())
+        {
+            targetScale = originalScale * hoverScale;
+        }
+        else
+        {
+            targetScale = originalScale;
+        }
+    }
+
+    private void OnDisable()
+    {
+        pointerInside = false;
+        pointerPressed = false;
+        targetScale = originalScale;
+        if (rectTransform != null)
+            rectTransform.localScale = originalScale;
+    }
+}
