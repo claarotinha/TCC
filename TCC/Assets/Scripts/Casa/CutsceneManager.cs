@@ -18,11 +18,13 @@ public class CutsceneManager : MonoBehaviour
 
         yield return new WaitForSeconds(cutsceneDuration);
 
-        // Descarrega a cena da cutscene
-        SceneManager.UnloadSceneAsync(gameObject.scene);
-
-        // Aguarda um frame para garantir a descarga
-        yield return null;
+        // Descarrega a cena da cutscene e espera concluir antes de retornar.
+        AsyncOperation unload = SceneManager.UnloadSceneAsync(gameObject.scene);
+        if (unload != null)
+        {
+            while (!unload.isDone)
+                yield return null;
+        }
 
         // Chama o retorno para a cena original
         DiaryWithCutscene.ReturnToGame();
