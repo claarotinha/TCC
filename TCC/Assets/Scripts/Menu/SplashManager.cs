@@ -108,24 +108,11 @@ public class SplashManager : MonoBehaviour
         if (canSkip && !mostrouAviso)
         {
             mostrouAviso = true;
-            StartCoroutine(PulsarAviso());
+            if (skipIndicator != null)
+                skipIndicator.SetActive(true);
+            if (textoPular != null)
+                textoPular.alpha = 1f;
         }
-    }
-
-    private IEnumerator PulsarAviso()
-    {
-        if (skipIndicator == null || textoPular == null) yield break;
-        skipIndicator.SetActive(true);
-        float tempo = 0f;
-        while (tempo < 2f && !leaving)
-        {
-            tempo += Time.unscaledDeltaTime;
-            // Dois pulsos suaves, começando e terminando transparentes.
-            textoPular.alpha = Mathf.Pow(Mathf.Sin(Mathf.Clamp01(tempo / 2f) * Mathf.PI * 2f), 2f);
-            yield return null;
-        }
-        textoPular.alpha = 0f;
-        skipIndicator.SetActive(false);
     }
 
     private void ErroVideo(VideoPlayer player, string mensagem)
