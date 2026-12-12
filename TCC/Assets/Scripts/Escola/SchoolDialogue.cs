@@ -29,7 +29,7 @@ public class SchoolDialogue : MonoBehaviour
 
     private void Update()
     {
-        if (pulando || !Input.GetKeyDown(KeyCode.Escape)) return;
+        if (pulando || !Input.GetKeyDown(KeyCode.Space)) return;
         pulando = true;
         StopAllCoroutines();
         if (dialoguePanel != null) dialoguePanel.SetActive(false);
