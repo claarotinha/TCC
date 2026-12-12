@@ -20,6 +20,7 @@ public class AvisoInicial : MonoBehaviour
     [SerializeField] private float velocidadeSol = 150f;
 
     private string mensagem;
+    private bool carregandoEscola;
 
     private void Start()
     {
@@ -47,6 +48,15 @@ public class AvisoInicial : MonoBehaviour
 
     private void Update()
     {
+        if (!carregandoEscola && Input.GetKeyDown(KeyCode.Space))
+        {
+            carregandoEscola = true;
+            StopAllCoroutines();
+            AudioManager.StopTyping();
+            SceneManager.LoadScene("Escola");
+            return;
+        }
+
         if (solAviso != null && solAviso.gameObject.activeInHierarchy &&
             orientacoes != null && orientacoes.gameObject.activeInHierarchy)
             solAviso.Rotate(0f, 0f, -velocidadeSol * Time.unscaledDeltaTime);
@@ -78,7 +88,11 @@ public class AvisoInicial : MonoBehaviour
         }
         AudioManager.StopTyping();
         yield return WaitUnpaused(Mathf.Max(0f, tempoDepoisDoTexto));
-        SceneManager.LoadScene("Escola");
+        if (!carregandoEscola)
+        {
+            carregandoEscola = true;
+            SceneManager.LoadScene("Escola");
+        }
     }
 
     private IEnumerator FadeOrientacoes(float de, float para)
