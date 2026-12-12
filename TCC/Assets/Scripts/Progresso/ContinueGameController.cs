@@ -20,12 +20,18 @@ public class ContinueGameController : MonoBehaviour
         if (continueButton == null) return;
 
         continueButton.gameObject.SetActive(true);
+        AtualizarCorVisual(false);
+    }
 
-        // Usa o tom terroso do botão Diário para indicar visualmente
-        // que Continuar ainda não está disponível.
-        ColorBlock colors = continueButton.colors;
-        colors.disabledColor = new Color(0.75f, 0.49f, 0.32f, 1f);
-        continueButton.colors = colors;
+    private void AtualizarCorVisual(bool disponivel)
+    {
+        if (continueButton == null || continueButton.targetGraphic == null) return;
+
+        // Mantém o sprite normal e o sprite de destaque usados pelos
+        // demais botões da cena. Só aplica o tom claro quando indisponível.
+        continueButton.targetGraphic.color = disponivel
+            ? Color.white
+            : new Color(0.75f, 0.49f, 0.32f, 1f);
     }
 
     private void SetContinueAvailable(bool available)
@@ -35,6 +41,7 @@ public class ContinueGameController : MonoBehaviour
         // O botão permanece visível; a aparência desativada é controlada pelo Button.
         continueButton.gameObject.SetActive(true);
         continueButton.interactable = available && !loading;
+        AtualizarCorVisual(available && !loading);
     }
 
     private void Start()
