@@ -24,6 +24,13 @@ public class ChapterCard : MonoBehaviour
     public static bool IsShowing { get; private set; }
     private static ChapterCard active;
     private float previousTimeScale;
+    private bool skipRequested;
+
+    private void Update()
+    {
+        if (IsShowing && active == this && Input.GetKeyDown(KeyCode.Escape))
+            skipRequested = true;
+    }
 
     [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
     private static void ResetState() { active = null; IsShowing = false; }
@@ -65,6 +72,7 @@ public class ChapterCard : MonoBehaviour
         previousTimeScale = Time.timeScale;
         active = this;
         IsShowing = true;
+        skipRequested = false;
         Time.timeScale = 0f;
         InventoryTabController.Instance?.Close();
         InvestigationGuard.BlockCurrentClick();
@@ -111,11 +119,12 @@ public class ChapterCard : MonoBehaviour
         AudioManager.PlayTyping();
         try
         {
-            for (int i = 1; i <= count; i++)
+            for (int i = 1; i <= count && !skipRequested; i++)
             {
                 yield return Wait(typingInterval);
                 text.maxVisibleCharacters = i;
             }
+            if (skipRequested) text.maxVisibleCharacters = count;
         }
         finally { AudioManager.StopTyping(); }
     }
@@ -123,7 +132,7 @@ public class ChapterCard : MonoBehaviour
     private IEnumerator Wait(float seconds)
     {
         float elapsed = 0f;
-        while (elapsed < seconds)
+        while (elapsed < seconds && !skipRequested)
         {
             if (!UniversalPauseManager.IsPaused) elapsed += Time.unscaledDeltaTime;
             yield return null;
@@ -133,7 +142,7 @@ public class ChapterCard : MonoBehaviour
     private IEnumerator Fade(CanvasGroup group, float from, float to)
     {
         float elapsed = 0f;
-        while (elapsed < fadeDuration)
+        while (elapsed < fadeDuration && !skipRequested)
         {
             if (!UniversalPauseManager.IsPaused) elapsed += Time.unscaledDeltaTime;
             group.alpha = Mathf.Lerp(from, to, elapsed / fadeDuration);
