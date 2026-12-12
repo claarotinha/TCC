@@ -91,6 +91,14 @@ public partial class EntradaCurrais : MonoBehaviour
     private bool PodeAtualizarCena => pronto && !encerrando && isActiveAndEnabled &&
         !GameSaveSystem.IsRestoring && GameProgress.Instance != null && GameProgress.Instance.Data != null;
     private bool pronto, ocupado, dialogando, aguardandoClique, menuAberto, encerrando;
+    private bool pularSeparacao;
+
+    private void Update()
+    {
+        if (pronto && ocupado && !encerrando && Dados.curraisEtapaEntrada == 0 &&
+            Input.GetKeyDown(KeyCode.Escape))
+            pularSeparacao = true;
+    }
     private int quadroBloqueado;
     private Quaternion rotacaoPai;
     private float ajustePivoIrma;
@@ -892,7 +900,8 @@ public partial class EntradaCurrais : MonoBehaviour
             falaTexto.text = fala.texto;
             aguardandoClique = true;
             quadroBloqueado = Time.frameCount;
-            while (aguardandoClique) yield return null;
+            while (aguardandoClique && !pularSeparacao) yield return null;
+            if (pularSeparacao) break;
         }
         FecharDialogo();
     }
@@ -1313,7 +1322,7 @@ public partial class EntradaCurrais : MonoBehaviour
         try
         {
             if (animador != null && animador.enabled) animador.SetBool("IsWalking", true);
-            while (tempo < duracao)
+            while (tempo < duracao && !pularSeparacao)
             {
                 if (!PauseHelper.BlockInput() && Time.timeScale > 0f)
                 {
@@ -1347,7 +1356,7 @@ public partial class EntradaCurrais : MonoBehaviour
     private IEnumerator Esperar(float duracao)
     {
         float tempo = 0f;
-        while (tempo < duracao)
+        while (tempo < duracao && !pularSeparacao)
         {
             if (!PauseHelper.BlockInput() && Time.timeScale > 0f) tempo += Time.deltaTime;
             yield return null;
@@ -1359,7 +1368,7 @@ public partial class EntradaCurrais : MonoBehaviour
         float origem = fade.color.a, tempo = 0f;
         fade.gameObject.SetActive(true);
         fade.raycastTarget = false;
-        while (tempo < tempoFade)
+        while (tempo < tempoFade && !pularSeparacao)
         {
             if (!PauseHelper.BlockInput() && Time.timeScale > 0f)
             {
