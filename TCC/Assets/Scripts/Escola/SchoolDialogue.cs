@@ -25,6 +25,17 @@ public class SchoolDialogue : MonoBehaviour
     public AudioSource schoolAmbient;
 
     private int currentDialogue = 0;
+    private bool pulando;
+
+    private void Update()
+    {
+        if (pulando || !Input.GetKeyDown(KeyCode.Escape)) return;
+        pulando = true;
+        StopAllCoroutines();
+        if (dialoguePanel != null) dialoguePanel.SetActive(false);
+        if (fadeImage != null) fadeImage.color = Color.black;
+        SceneManager.LoadScene("CaminhoParaCasa");
+    }
 
     private void Start()
     {
