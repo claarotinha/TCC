@@ -17,17 +17,16 @@ public class ContinueGameController : MonoBehaviour
 
     private void Awake()
     {
-        // Evita mostrar o botão por um instante antes da validação do save.
         if (continueButton != null)
-            continueButton.gameObject.SetActive(false);
+            continueButton.gameObject.SetActive(true);
     }
 
     private void SetContinueAvailable(bool available)
     {
         if (continueButton == null) return;
         canContinue = available;
-        // Só exibe Continuar quando existe um checkpoint válido.
-        continueButton.gameObject.SetActive(available);
+        // O botão permanece visível; a aparência desativada é controlada pelo Button.
+        continueButton.gameObject.SetActive(true);
         continueButton.interactable = available && !loading;
     }
 
