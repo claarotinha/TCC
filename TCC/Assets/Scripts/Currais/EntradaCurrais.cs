@@ -93,13 +93,7 @@ public partial class EntradaCurrais : MonoBehaviour
     private bool pronto, ocupado, dialogando, aguardandoClique, menuAberto, encerrando;
     private bool pularSeparacao;
 
-    private void Update()
-    {
-        if (pronto && ocupado && !encerrando && Dados.curraisEtapaEntrada == 0 &&
-            Input.GetKeyDown(KeyCode.Escape))
-            pularSeparacao = true;
-    }
-    private int quadroBloqueado;
+private int quadroBloqueado;
     private Quaternion rotacaoPai;
     private float ajustePivoIrma;
     private float zoomInicial;
@@ -445,6 +439,12 @@ public partial class EntradaCurrais : MonoBehaviour
 
     private void Update()
     {
+        // Esc pula a cutscene inicial sem remover as rotinas originais deste Update.
+        if (pronto && ocupado && !encerrando && Dados.curraisEtapaEntrada == 0 && Input.GetKeyDown(KeyCode.Escape))
+        {
+            pularSeparacao = true;
+            return;
+        }
         if (!PodeAtualizarCena || PauseHelper.BlockInput() || Time.timeScale <= 0f) return;
         // Closing Examine takes priority over UI controls and exploration.
         if (ExamineObject.IsShowing())
