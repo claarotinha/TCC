@@ -1274,6 +1274,7 @@ GameObject:
   - component: {fileID: 767686404}
   - component: {fileID: 767686403}
   - component: {fileID: 767686402}
+  - component: {fileID: 8800000001}
   m_Layer: 5
   m_Name: Creditos
   m_TagString: Untagged
@@ -2004,6 +2005,7 @@ GameObject:
   - component: {fileID: 1180032962}
   - component: {fileID: 1180032961}
   - component: {fileID: 1180032960}
+  - component: {fileID: 8800000006}
   m_Layer: 5
   m_Name: BotaoVoltar
   m_TagString: Untagged
@@ -2573,6 +2575,7 @@ GameObject:
   - component: {fileID: 1374751887}
   - component: {fileID: 1374751886}
   - component: {fileID: 1374751885}
+  - component: {fileID: 8800000007}
   m_Layer: 5
   m_Name: BotaoVoltar (1)
   m_TagString: Untagged
@@ -3169,6 +3172,7 @@ GameObject:
   - component: {fileID: 1678922643}
   - component: {fileID: 1678922642}
   - component: {fileID: 1678922641}
+  - component: {fileID: 8800000002}
   m_Layer: 5
   m_Name: "Configura\xE7oes"
   m_TagString: Untagged
@@ -3392,6 +3396,7 @@ GameObject:
   - component: {fileID: 1818522903}
   - component: {fileID: 1818522902}
   - component: {fileID: 1818522901}
+  - component: {fileID: 8800000003}
   m_Layer: 5
   m_Name: BtnIniciar
   m_TagString: Untagged
@@ -3737,6 +3742,7 @@ GameObject:
   - component: {fileID: 2106984080}
   - component: {fileID: 2106984079}
   - component: {fileID: 2106984078}
+  - component: {fileID: 8800000004}
   m_Layer: 5
   m_Name: BtnSair
   m_TagString: Untagged
@@ -3882,6 +3888,7 @@ GameObject:
   - component: {fileID: 2200000004}
   - component: {fileID: 2200000003}
   - component: {fileID: 2200000002}
+  - component: {fileID: 8800000005}
   m_Layer: 5
   m_Name: BtnContinuar
   m_TagString: Untagged
@@ -5780,3 +5787,116 @@ SceneRoots:
   - {fileID: 926961640}
   - {fileID: 839606374}
   - {fileID: 634394205}
+
+--- !u!114 &8800000001
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 767686400}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a1b2c3d4e5f6478899aabbccddeeff01, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  hoverScale: 1.045
+  pressedScaleX: 0.94
+  pressedScaleY: 0.90
+  animationSpeed: 18
+--- !u!114 &8800000002
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1678922639}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a1b2c3d4e5f6478899aabbccddeeff01, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  hoverScale: 1.045
+  pressedScaleX: 0.94
+  pressedScaleY: 0.90
+  animationSpeed: 18
+--- !u!114 &8800000003
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1818522899}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a1b2c3d4e5f6478899aabbccddeeff01, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  hoverScale: 1.045
+  pressedScaleX: 0.94
+  pressedScaleY: 0.90
+  animationSpeed: 18
+--- !u!114 &8800000004
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2106984076}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a1b2c3d4e5f6478899aabbccddeeff01, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  hoverScale: 1.045
+  pressedScaleX: 0.94
+  pressedScaleY: 0.90
+  animationSpeed: 18
+--- !u!114 &8800000005
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2200000000}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a1b2c3d4e5f6478899aabbccddeeff01, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  hoverScale: 1.045
+  pressedScaleX: 0.94
+  pressedScaleY: 0.90
+  animationSpeed: 18
+--- !u!114 &8800000006
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1180032958}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a1b2c3d4e5f6478899aabbccddeeff01, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  hoverScale: 1.045
+  pressedScaleX: 0.94
+  pressedScaleY: 0.90
+  animationSpeed: 18
+--- !u!114 &8800000007
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1374751883}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a1b2c3d4e5f6478899aabbccddeeff01, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  hoverScale: 1.045
+  pressedScaleX: 0.94
+  pressedScaleY: 0.90
+  animationSpeed: 18
