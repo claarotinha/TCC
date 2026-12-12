@@ -59,6 +59,41 @@ public class ContinueGameController : MonoBehaviour
         continueButton.onClick.AddListener(ContinueGame);
     }
 
+
+    [ContextMenu("Apagar Save do Currais")]
+    public void ApagarSave()
+    {
+        string[] arquivos = { SavePath, SavePath + ".bak", SavePath + ".tmp" };
+        bool apagouArquivo = false;
+
+        foreach (string caminho in arquivos)
+        {
+            if (!File.Exists(caminho))
+                continue;
+
+            try
+            {
+                File.Delete(caminho);
+                apagouArquivo = true;
+            }
+            catch (Exception exception)
+            {
+                Debug.LogError("Não foi possível apagar o save: " + exception.Message, this);
+                return;
+            }
+        }
+
+        loading = false;
+        SetContinueAvailable(false);
+
+        Debug.Log(
+            apagouArquivo
+                ? "Save do Currais apagado. O botão Continuar permanece visível e desativado."
+                : "Nenhum arquivo de save foi encontrado. O botão Continuar permanece desativado.",
+            this
+        );
+    }
+
     public void ContinueGame()
     {
         if (loading || !canContinue) return;
