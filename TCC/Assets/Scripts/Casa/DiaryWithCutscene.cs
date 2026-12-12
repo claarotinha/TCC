@@ -134,7 +134,29 @@ public class DiaryWithCutscene : MonoBehaviour
     public static void ReturnToGame()
     {
         cutsceneWatched = true;
-        SceneManager.LoadScene(savedSceneName);
+
+        // Se a cutscene foi aberta diretamente ou o estado está vazio,
+        // tenta retornar à cena que continua carregada.
+        string sceneToLoad = savedSceneName;
+        if (string.IsNullOrWhiteSpace(sceneToLoad))
+        {
+            Scene activeScene = SceneManager.GetActiveScene();
+            if (activeScene.IsValid() && !string.IsNullOrWhiteSpace(activeScene.name) &&
+                activeScene.name != "Cutscene")
+            {
+                sceneToLoad = activeScene.name;
+                savedSceneName = sceneToLoad;
+                Debug.LogWarning("Nome da cena original estava vazio. Retornando para: " + sceneToLoad);
+            }
+            else
+            {
+                Debug.LogError("Não foi possível retornar do diário: cena original não foi salva. " +
+                    "Abra a cutscene a partir do diário na cena do jogo.");
+                return;
+            }
+        }
+
+        SceneManager.LoadScene(sceneToLoad);
     }
 
     private void CollectDiary()
