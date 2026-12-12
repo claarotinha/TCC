@@ -6,9 +6,17 @@ public class CutsceneManager : MonoBehaviour
 {
     public float cutsceneDuration = 4f;   // duração em segundos
 
+    private bool pulando;
+
     private void Start()
     {
         StartCoroutine(RunCutscene());
+    }
+
+    private void Update()
+    {
+        if (!pulando && Input.GetKeyDown(KeyCode.Space))
+            StartCoroutine(FinalizarCutscene());
     }
 
     private IEnumerator RunCutscene()
@@ -17,8 +25,17 @@ public class CutsceneManager : MonoBehaviour
         Debug.Log("Cutscene iniciada...");
 
         yield return new WaitForSeconds(cutsceneDuration);
+        yield return FinalizarCutscene();
+    }
 
-        // Se foi aberta diretamente no Unity, toca sem tentar retornar ao jogo.
+    private IEnumerator FinalizarCutscene()
+    {
+        if (pulando)
+            yield break;
+
+        pulando = true;
+
+        // Se foi aberta diretamente no Unity, mantém a cena aberta.
         if (!DiaryWithCutscene.launchedFromDiary)
         {
             Debug.Log("Cutscene independente concluída. A cena permanece aberta.");
@@ -33,7 +50,7 @@ public class CutsceneManager : MonoBehaviour
                 yield return null;
         }
 
-        // Chama o retorno para a cena original
+        // Chama o retorno para a cena original.
         DiaryWithCutscene.ReturnToGame();
     }
 }
