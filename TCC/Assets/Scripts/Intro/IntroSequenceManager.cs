@@ -25,7 +25,7 @@ public class IntroSequenceManager : MonoBehaviour
 
     void Update()
     {
-        if (!pulando && Input.GetKeyDown(KeyCode.Escape))
+        if (!pulando && Input.GetKeyDown(KeyCode.Space))
         {
             pulando = true;
             StopAllCoroutines();
