@@ -17,8 +17,15 @@ public class ContinueGameController : MonoBehaviour
 
     private void Awake()
     {
-        if (continueButton != null)
-            continueButton.gameObject.SetActive(true);
+        if (continueButton == null) return;
+
+        continueButton.gameObject.SetActive(true);
+
+        // Usa o tom terroso do botão Diário para indicar visualmente
+        // que Continuar ainda não está disponível.
+        ColorBlock colors = continueButton.colors;
+        colors.disabledColor = new Color(0.75f, 0.49f, 0.32f, 1f);
+        continueButton.colors = colors;
     }
 
     private void SetContinueAvailable(bool available)
