@@ -71,6 +71,15 @@ public class UniversalPauseManager : MonoBehaviour
         HideSubpanels();
         pauseWindow.SetActive(true);
 
+        // Aplica o mesmo feedback visual do Menu Principal a todos os
+        // botões do menu de pausa e de seus subpainéis, sem alterar sliders.
+        Button[] pauseButtons = pausePanel.GetComponentsInChildren<Button>(true);
+        foreach (Button button in pauseButtons)
+        {
+            if (button != null && button.GetComponent<ButtonFeel>() == null)
+                button.gameObject.AddComponent<ButtonFeel>();
+        }
+
         if (resumeButton != null)
             AudioManager.BindMenuButton(resumeButton, ResumeGame);
 
