@@ -18,6 +18,13 @@ public class CutsceneManager : MonoBehaviour
 
         yield return new WaitForSeconds(cutsceneDuration);
 
+        // Se foi aberta diretamente no Unity, toca sem tentar retornar ao jogo.
+        if (!DiaryWithCutscene.launchedFromDiary)
+        {
+            Debug.Log("Cutscene independente concluída. A cena permanece aberta.");
+            yield break;
+        }
+
         // Descarrega a cena da cutscene e espera concluir antes de retornar.
         AsyncOperation unload = SceneManager.UnloadSceneAsync(gameObject.scene);
         if (unload != null)
