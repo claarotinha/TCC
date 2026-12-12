@@ -28,7 +28,7 @@ public class ChapterCard : MonoBehaviour
 
     private void Update()
     {
-        if (IsShowing && active == this && Input.GetKeyDown(KeyCode.Escape))
+        if (IsShowing && active == this && Input.GetKeyDown(KeyCode.Space))
             skipRequested = true;
     }
 
