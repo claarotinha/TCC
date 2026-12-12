@@ -440,7 +440,7 @@ private int quadroBloqueado;
     private void Update()
     {
         // Esc pula a cutscene inicial sem remover as rotinas originais deste Update.
-        if (pronto && ocupado && !encerrando && Dados.curraisEtapaEntrada == 0 && Input.GetKeyDown(KeyCode.Escape))
+        if (pronto && ocupado && !encerrando && Dados.curraisEtapaEntrada == 0 && Input.GetKeyDown(KeyCode.Space))
         {
             pularSeparacao = true;
             return;
