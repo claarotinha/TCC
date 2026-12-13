@@ -519,7 +519,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.39, y: 0.39}
   m_AnchorMax: {x: 0.61, y: 0.465}
-  m_AnchoredPosition: {x: -0.001373291, y: 77.308}
+  m_AnchoredPosition: {x: -0.001373291, y: 107.49}
   m_SizeDelta: {x: 0, y: 79.649}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &278956751
@@ -1478,7 +1478,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: 13.991, y: -175}
+  m_AnchoredPosition: {x: -374, y: -175}
   m_SizeDelta: {x: 300, y: 100}
   m_Pivot: {x: 0.54663664, y: 0.5}
 --- !u!114 &645981750
@@ -1835,8 +1835,8 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.39, y: 0.27}
   m_AnchorMax: {x: 0.61, y: 0.345}
-  m_AnchoredPosition: {x: -704, y: -259.34}
-  m_SizeDelta: {x: 0, y: 53.407}
+  m_AnchoredPosition: {x: 822.48, y: -222.12}
+  m_SizeDelta: {x: -222.184, y: 53.407}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &767686402
 MonoBehaviour:
@@ -2355,7 +2355,7 @@ MonoBehaviour:
   m_fontMaterials: []
   m_fontColor32:
     serializedVersion: 2
-    rgba: 4294967295
+    rgba: 4293519871
   m_fontColor: {r: 1, g: 0.9137255, b: 0.9137255, a: 1}
   m_enableVertexGradient: 0
   m_colorMode: 3
@@ -4089,7 +4089,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.39, y: 0.29}
   m_AnchorMax: {x: 0.61, y: 0.365}
-  m_AnchoredPosition: {x: -0.0013275146, y: -42.36801}
+  m_AnchoredPosition: {x: -0.0013275146, y: -17}
   m_SizeDelta: {x: 0, y: 64.185}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &1678922641
@@ -4846,7 +4846,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.39, y: 0.16}
   m_AnchorMax: {x: 0.61, y: 0.235}
-  m_AnchoredPosition: {x: 0, y: -7.2019653}
+  m_AnchoredPosition: {x: -0.0014190674, y: 14}
   m_SizeDelta: {x: 0, y: 49.445}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &2106984078
@@ -4993,7 +4993,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.39, y: 0.49}
   m_AnchorMax: {x: 0.61, y: 0.565}
-  m_AnchoredPosition: {x: -0.0014801025, y: -145}
+  m_AnchoredPosition: {x: -0.0014038086, y: -115.44}
   m_SizeDelta: {x: 0, y: 54.528}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &2200000002
