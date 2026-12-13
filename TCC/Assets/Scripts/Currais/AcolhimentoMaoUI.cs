@@ -31,11 +31,7 @@ public sealed class AcolhimentoMaoUI : MonoBehaviour
             if (esperaFinal >= 1.4f) Fechar();
             return;
         }
-        if (Input.GetKey(KeyCode.E) || Input.GetMouseButton(0))
-            tempo = Mathf.Min(3f, tempo + Time.deltaTime);
-        else
-            tempo = Mathf.Max(0f, tempo - Time.deltaTime * 0.75f);
-
+        if (Input.GetKey(KeyCode.E) || Input.GetMouseButton(0)) tempo = Mathf.Min(3f, tempo + Time.deltaTime);
         if (tempo >= 3f) { Concluido = true; }
         AtualizarVisual();
     }
@@ -55,12 +51,7 @@ public sealed class AcolhimentoMaoUI : MonoBehaviour
     {
         Rect area = ((RectTransform)transform).rect;
         if (area.width <= 0f || area.height <= 0f) return;
-        // O painel de fundo ocupa toda a área disponível da tela.
-        painel.anchorMin = Vector2.zero;
-        painel.anchorMax = Vector2.one;
-        painel.offsetMin = Vector2.zero;
-        painel.offsetMax = Vector2.zero;
-        painel.localScale = Vector3.one;
+        painel.localScale = Vector3.one * Mathf.Min(1f, area.width * .9f / 900f, area.height * .9f / 650f);
     }
 
     public void Fechar() => gameObject.SetActive(false);
