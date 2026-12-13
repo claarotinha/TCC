@@ -22,6 +22,9 @@ public class ButtonFeel : MonoBehaviour, IPointerEnterHandler, IPointerExitHandl
     private Vector3 targetScale;
     private bool pointerInside;
     private bool pointerPressed;
+    private Graphic[] childGraphics;
+    private Color[] childOriginalColors;
+    private bool lastInteractable;
 
     private void Awake()
     {
@@ -29,11 +32,31 @@ public class ButtonFeel : MonoBehaviour, IPointerEnterHandler, IPointerExitHandl
         selectable = GetComponent<Selectable>();
         originalScale = rectTransform.localScale;
         targetScale = originalScale;
+        childGraphics = GetComponentsInChildren<Graphic>(true);
+        var filtered = new System.Collections.Generic.List<Graphic>();
+        var colors = new System.Collections.Generic.List<Color>();
+        foreach (Graphic graphic in childGraphics)
+        {
+            if (graphic == null || graphic == selectable.targetGraphic) continue;
+            filtered.Add(graphic);
+            colors.Add(graphic.color);
+        }
+        childGraphics = filtered.ToArray();
+        childOriginalColors = colors.ToArray();
+        lastInteractable = selectable != null && selectable.IsInteractable();
+        AtualizarCorTexto();
     }
 
     private void Update()
     {
         if (rectTransform == null) return;
+
+        bool interactable = selectable != null && selectable.IsInteractable();
+        if (interactable != lastInteractable)
+        {
+            lastInteractable = interactable;
+            AtualizarCorTexto();
+        }
 
         rectTransform.localScale = Vector3.Lerp(
             rectTransform.localScale,
@@ -67,6 +90,28 @@ public class ButtonFeel : MonoBehaviour, IPointerEnterHandler, IPointerExitHandl
     {
         pointerPressed = false;
         AtualizarEscala();
+    }
+
+    private void AtualizarCorTexto()
+    {
+        if (childGraphics == null || childOriginalColors == null) return;
+
+        for (int i = 0; i < childGraphics.Length; i++)
+        {
+            if (childGraphics[i] == null) continue;
+            Color original = childOriginalColors[i];
+
+            if (lastInteractable)
+            {
+                childGraphics[i].color = original;
+            }
+            else
+            {
+                float luminance = original.r * 0.299f + original.g * 0.587f + original.b * 0.114f;
+                Color gray = new Color(luminance * 0.62f, luminance * 0.62f, luminance * 0.62f, original.a);
+                childGraphics[i].color = gray;
+            }
+        }
     }
 
     private bool PodeInteragir()
