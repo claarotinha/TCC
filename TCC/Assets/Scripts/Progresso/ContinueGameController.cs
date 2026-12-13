@@ -25,7 +25,8 @@ public class ContinueGameController : MonoBehaviour
         if (continueButton == null) return;
 
         continueButton.gameObject.SetActive(true);
-        AtualizarCorVisual(false);
+        continueButton.interactable = true;
+        AtualizarCorVisual(true);
     }
 
     private void AtualizarCorVisual(bool disponivel)
@@ -52,17 +53,23 @@ public class ContinueGameController : MonoBehaviour
 
     private void Start()
     {
-        if (continueButton == null || gameProgressPrefab == null ||
+        if (continueButton == null)
+        {
+            Debug.LogError(
+                "ContinueGameController: configure a referência do botão Continuar.",
+                this
+            );
+            return;
+        }
+
+        if (gameProgressPrefab == null ||
             gameProgressPrefab.GetComponent<GameProgress>() == null ||
             gameProgressPrefab.GetComponent<GameSaveSystem>() == null)
         {
             Debug.LogError(
-                "ContinueGameController: configure o botão e o prefab GameProgress.",
+                "ContinueGameController: prefab GameProgress não configurado. O painel de gerenciamento continuará funcionando, mas não será possível carregar o save.",
                 this
             );
-
-            SetContinueAvailable(false);
-            return;
         }
 
         SetContinueAvailable(TryReadSave(out _, out _));
