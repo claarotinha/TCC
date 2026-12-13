@@ -725,6 +725,8 @@ private int quadroBloqueado;
         MostrarQuadroEntrada(11);
         yield return Dizer(new[] { Dados.estradaSegundaEscolhaNoturna == 1 ? promessa : semPromessa, respostaZefinha });
         yield return Dizer(depoisSeparacao);
+        // O atalho só vale para a sequência inicial; diálogos das interações devem aguardar cliques.
+        pularSeparacao = false;
         yield return Escurecer(1f);
         fundoPretoSeparacao.SetActive(false);
         AudioManager.EndCurraisCapture();
