@@ -46,7 +46,7 @@ public sealed class AcolhimentoMaoUI : MonoBehaviour
         preenchimento.fillAmount = progresso;
         porcentagem.text = Mathf.RoundToInt(progresso * 100f) + "%";
         mensagem.text = Concluido ? "Ainda dói. Mas você não está sozinha." :
-            "Segure E ou o botão esquerdo do mouse.";
+            "Segure E ou o botão esquerdo do mouse.\nPode soltar e continuar quando quiser.";
         // Ilustração fixa: o gesto já está acontecendo ao abrir o painel.
         AjustarPainel();
     }
