@@ -31,8 +31,18 @@ public sealed class AcolhimentoMaoUI : MonoBehaviour
             if (esperaFinal >= 1.4f) Fechar();
             return;
         }
-        if (Input.GetKey(KeyCode.E) || Input.GetMouseButton(0)) tempo = Mathf.Min(3f, tempo + Time.deltaTime);
-        if (tempo >= 3f) { Concluido = true; }
+        if (Input.GetKey(KeyCode.E) || Input.GetMouseButton(0))
+        {
+            // Segurar aumenta o progresso.
+            tempo = Mathf.Min(3f, tempo + Time.deltaTime);
+        }
+        else
+        {
+            // Soltar reduz o progresso mais lentamente que o preenchimento.
+            tempo = Mathf.Max(0f, tempo - Time.deltaTime * 0.35f);
+        }
+
+        if (tempo >= 3f) Concluido = true;
         AtualizarVisual();
     }
 
@@ -42,7 +52,7 @@ public sealed class AcolhimentoMaoUI : MonoBehaviour
         preenchimento.fillAmount = progresso;
         porcentagem.text = Mathf.RoundToInt(progresso * 100f) + "%";
         mensagem.text = Concluido ? "Ainda dói. Mas você não está sozinha." :
-            "Segure E ou o botão esquerdo do mouse.\nPode soltar e continuar quando quiser.";
+            "Segure E ou o botão esquerdo do mouse.";
         // Ilustração fixa: o gesto já está acontecendo ao abrir o painel.
         AjustarPainel();
     }
@@ -51,7 +61,7 @@ public sealed class AcolhimentoMaoUI : MonoBehaviour
     {
         Rect area = ((RectTransform)transform).rect;
         if (area.width <= 0f || area.height <= 0f) return;
-        painel.localScale = Vector3.one * Mathf.Min(1f, area.width * .9f / 900f, area.height * .9f / 650f);
+        painel.localScale = Vector3.one * Mathf.Min(.8f, area.width * .8f / 900f, area.height * .8f / 650f);
     }
 
     public void Fechar() => gameObject.SetActive(false);
