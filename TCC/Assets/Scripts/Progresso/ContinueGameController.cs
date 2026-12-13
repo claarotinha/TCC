@@ -1,3 +1,4 @@
+
 using System;
 using System.Collections;
 using System.Collections.Generic;
@@ -13,7 +14,11 @@ public class ContinueGameController : MonoBehaviour
 
     private bool loading;
     private bool canContinue;
-    private string SavePath => Path.Combine(Application.persistentDataPath, "currais-save.json");
+
+    private string SavePath => Path.Combine(
+        Application.persistentDataPath,
+        "currais-save.json"
+    );
 
     private void Awake()
     {
@@ -25,10 +30,9 @@ public class ContinueGameController : MonoBehaviour
 
     private void AtualizarCorVisual(bool disponivel)
     {
-        if (continueButton == null || continueButton.targetGraphic == null) return;
+        if (continueButton == null || continueButton.targetGraphic == null)
+            return;
 
-        // Mantém o sprite normal e o sprite de destaque usados pelos
-        // demais botões da cena. Só aplica o tom claro quando indisponível.
         continueButton.targetGraphic.color = disponivel
             ? Color.white
             : new Color(0.75f, 0.49f, 0.32f, 1f);
@@ -37,10 +41,12 @@ public class ContinueGameController : MonoBehaviour
     private void SetContinueAvailable(bool available)
     {
         if (continueButton == null) return;
+
         canContinue = available;
-        // O botão permanece visível; a aparência desativada é controlada pelo Button.
+
         continueButton.gameObject.SetActive(true);
         continueButton.interactable = available && !loading;
+
         AtualizarCorVisual(available && !loading);
     }
 
@@ -50,20 +56,31 @@ public class ContinueGameController : MonoBehaviour
             gameProgressPrefab.GetComponent<GameProgress>() == null ||
             gameProgressPrefab.GetComponent<GameSaveSystem>() == null)
         {
-            Debug.LogError("ContinueGameController: configure o botão e o prefab GameProgress.", this);
+            Debug.LogError(
+                "ContinueGameController: configure o botão e o prefab GameProgress.",
+                this
+            );
+
             SetContinueAvailable(false);
             return;
         }
 
         SetContinueAvailable(TryReadSave(out _, out _));
-        continueButton.onClick.AddListener(ContinueGame);
-    }
 
+        // O botão Continuar agora abre o painel de gerenciamento
+        // através do OnClick configurado no Inspector.
+        // ContinueGame() continua disponível para ser chamado por outro botão.
+    }
 
     [ContextMenu("Apagar Save do Currais")]
     public void ApagarSave()
     {
-        string[] arquivos = { SavePath, SavePath + ".bak", SavePath + ".tmp" };
+        string[] arquivos = {
+            SavePath,
+            SavePath + ".bak",
+            SavePath + ".tmp"
+        };
+
         bool apagouArquivo = false;
 
         foreach (string caminho in arquivos)
@@ -78,7 +95,10 @@ public class ContinueGameController : MonoBehaviour
             }
             catch (Exception exception)
             {
-                Debug.LogError("Não foi possível apagar o save: " + exception.Message, this);
+                Debug.LogError(
+                    "Não foi possível apagar o save: " + exception.Message,
+                    this
+                );
                 return;
             }
         }
@@ -97,6 +117,7 @@ public class ContinueGameController : MonoBehaviour
     public void ContinueGame()
     {
         if (loading || !canContinue) return;
+
         if (!TryReadSave(out GameSaveFile save, out string error))
         {
             Debug.LogError("Não foi possível continuar: " + error, this);
@@ -112,6 +133,7 @@ public class ContinueGameController : MonoBehaviour
     {
         save = null;
         error = "";
+
         if (!File.Exists(SavePath))
         {
             error = "não existe um arquivo salvo.";
@@ -120,8 +142,13 @@ public class ContinueGameController : MonoBehaviour
 
         try
         {
-            save = JsonUtility.FromJson<GameSaveFile>(File.ReadAllText(SavePath));
-            if (save == null || (save.version != 1 && save.version != 2) || save.progress == null ||
+            save = JsonUtility.FromJson<GameSaveFile>(
+                File.ReadAllText(SavePath)
+            );
+
+            if (save == null ||
+                (save.version != 1 && save.version != 2) ||
+                save.progress == null ||
                 !save.progress.CanSave)
             {
                 error = "o arquivo não contém um checkpoint válido.";
@@ -136,13 +163,19 @@ public class ContinueGameController : MonoBehaviour
             }
 
             if (save.hasPlayerPosition &&
-                (!Finite(save.playerPosition.x) || !Finite(save.playerPosition.y) || !Finite(save.playerPosition.z)))
+                (!Finite(save.playerPosition.x) ||
+                 !Finite(save.playerPosition.y) ||
+                 !Finite(save.playerPosition.z)))
             {
                 error = "a posição salva da personagem é inválida.";
                 return false;
             }
 
-            return InventorySaveCatalog.TryResolve(save, out _, out error);
+            return InventorySaveCatalog.TryResolve(
+                save,
+                out _,
+                out error
+            );
         }
         catch (Exception exception)
         {
@@ -153,21 +186,31 @@ public class ContinueGameController : MonoBehaviour
 
     private IEnumerator LoadCheckpoint(GameSaveFile save)
     {
-        if (!InventorySaveCatalog.TryResolve(save, out List<ItemData> restoredItems, out string error))
+        if (!InventorySaveCatalog.TryResolve(
+            save,
+            out List<ItemData> restoredItems,
+            out string error))
         {
-            Debug.LogError("Não foi possível restaurar o inventário: " + error, this);
+            Debug.LogError(
+                "Não foi possível restaurar o inventário: " + error,
+                this
+            );
+
             SetContinueAvailable(false);
             yield break;
         }
+
         loading = true;
         continueButton.interactable = false;
+
         if (UniversalPauseManager.Instance != null)
             UniversalPauseManager.Instance.ResumeGame();
+
         Time.timeScale = 1f;
+
         if (InventoryTabController.Instance != null)
             InventoryTabController.Instance.Close();
 
-        // Substitui a sessão antes de iniciar o salvamento do progresso carregado.
         if (GameProgress.Instance != null)
         {
             Destroy(GameProgress.Instance.gameObject);
@@ -176,33 +219,47 @@ public class ContinueGameController : MonoBehaviour
 
         GameObject progressObject = Instantiate(gameProgressPrefab);
         progressObject.name = "GameProgress";
-        GameProgress restoredProgress = progressObject.GetComponent<GameProgress>();
-        JsonUtility.FromJsonOverwrite(JsonUtility.ToJson(save.progress), restoredProgress.Data);
+
+        GameProgress restoredProgress =
+            progressObject.GetComponent<GameProgress>();
+
+        JsonUtility.FromJsonOverwrite(
+            JsonUtility.ToJson(save.progress),
+            restoredProgress.Data
+        );
+
         restoredProgress.NormalizeData();
+
         if (save.version == 1)
         {
-            // Os saves antigos ainda não registravam a chave e a porta.
             GameProgressData data = restoredProgress.Data;
-            if (data.chestOpened || data.diaryCollected || data.foundPhotos.Count > 0)
+
+            if (data.chestOpened ||
+                data.diaryCollected ||
+                data.foundPhotos.Count > 0)
             {
                 data.quartinhoUnlocked = true;
                 data.motherWorkConversationCompleted = true;
                 data.keyCollected = true;
             }
-            Debug.Log("Save antigo: inventário e posição não estavam registrados; usando o início do checkpoint.", this);
+
+            Debug.Log(
+                "Save antigo: inventário e posição não estavam registrados; usando o início do checkpoint.",
+                this
+            );
         }
-        progressObject.GetComponent<GameSaveSystem>().PrepareRestore(save, restoredItems);
+
+        progressObject.GetComponent<GameSaveSystem>()
+            .PrepareRestore(save, restoredItems);
 
         if (GameManager.Instance != null)
             GameManager.Instance.ChangeState(GameState.Gameplay);
+
         SceneManager.LoadScene(save.checkpointScene);
     }
 
-    private static bool Finite(float value) => !float.IsNaN(value) && !float.IsInfinity(value);
-
-    private void OnDestroy()
+    private static bool Finite(float value)
     {
-        if (continueButton != null)
-            continueButton.onClick.RemoveListener(ContinueGame);
+        return !float.IsNaN(value) && !float.IsInfinity(value);
     }
 }
