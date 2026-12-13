@@ -10,6 +10,7 @@ using UnityEngine.UI;
 public class ContinueGameController : MonoBehaviour
 {
     [SerializeField] private Button continueButton;
+    [SerializeField] private Button loadSaveButton;
     [SerializeField] private GameObject gameProgressPrefab;
 
     private bool loading;
@@ -22,11 +23,18 @@ public class ContinueGameController : MonoBehaviour
 
     private void Awake()
     {
-        if (continueButton == null) return;
+        if (continueButton != null)
+        {
+            continueButton.gameObject.SetActive(true);
+            continueButton.interactable = true;
+            AtualizarCorVisual(true);
+        }
 
-        continueButton.gameObject.SetActive(true);
-        continueButton.interactable = true;
-        AtualizarCorVisual(true);
+        if (loadSaveButton != null)
+        {
+            loadSaveButton.gameObject.SetActive(true);
+            loadSaveButton.interactable = false;
+        }
     }
 
     private void AtualizarCorVisual(bool disponivel)
@@ -41,16 +49,23 @@ public class ContinueGameController : MonoBehaviour
 
     private void SetContinueAvailable(bool available)
     {
-        if (continueButton == null) return;
-
         canContinue = available;
 
-        continueButton.gameObject.SetActive(true);
-        continueButton.interactable = !loading;
+        // BtnContinuar continua sempre disponível para abrir a confirmação
+        // de exclusão, mesmo quando não existe save.
+        if (continueButton != null)
+        {
+            continueButton.gameObject.SetActive(true);
+            continueButton.interactable = true;
+            AtualizarCorVisual(true);
+        }
 
-        // O botão abre o gerenciamento; a disponibilidade do save é
-        // verificada separadamente por ContinueGame().
-        AtualizarCorVisual(true);
+        // Somente o botão de carregar progresso depende da existência do save.
+        if (loadSaveButton != null)
+        {
+            loadSaveButton.gameObject.SetActive(true);
+            loadSaveButton.interactable = available && !loading;
+        }
     }
 
     private void Start()
@@ -58,10 +73,17 @@ public class ContinueGameController : MonoBehaviour
         if (continueButton == null)
         {
             Debug.LogError(
-                "ContinueGameController: configure a referência do botão Continuar.",
+                "ContinueGameController: configure a referência do botão de gerenciamento.",
                 this
             );
-            return;
+        }
+
+        if (loadSaveButton == null)
+        {
+            Debug.LogError(
+                "ContinueGameController: configure a referência do botão VoltarProgresso.",
+                this
+            );
         }
 
         if (gameProgressPrefab == null ||
@@ -210,7 +232,8 @@ public class ContinueGameController : MonoBehaviour
         }
 
         loading = true;
-        continueButton.interactable = false;
+        if (loadSaveButton != null)
+            loadSaveButton.interactable = false;
 
         if (UniversalPauseManager.Instance != null)
             UniversalPauseManager.Instance.ResumeGame();
