@@ -517,10 +517,10 @@ RectTransform:
   - {fileID: 940514012}
   m_Father: {fileID: 1449534310}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0.5, y: 0.5}
-  m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: -385, y: -175}
-  m_SizeDelta: {x: 300, y: 100}
+  m_AnchorMin: {x: 0.39, y: 0.39}
+  m_AnchorMax: {x: 0.61, y: 0.465}
+  m_AnchoredPosition: {x: 0, y: 0}
+  m_SizeDelta: {x: 0, y: 54.528}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &278956751
 MonoBehaviour:
@@ -3402,7 +3402,6 @@ RectTransform:
   - {fileID: 1649168159}
   - {fileID: 645981749}
   - {fileID: 623548771}
-  - {fileID: 278956750}
   m_Father: {fileID: 1640669035}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.16, y: 0.1}
@@ -3904,6 +3903,7 @@ RectTransform:
   - {fileID: 767686401}
   - {fileID: 1243731166}
   - {fileID: 1594239519}
+  - {fileID: 278956750}
   - {fileID: 1449534310}
   - {fileID: 559023387}
   - {fileID: 747523545}
@@ -4087,8 +4087,8 @@ RectTransform:
   - {fileID: 1360449390}
   m_Father: {fileID: 1640669035}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0.39, y: 0.38}
-  m_AnchorMax: {x: 0.61, y: 0.455}
+  m_AnchorMin: {x: 0.39, y: 0.29}
+  m_AnchorMax: {x: 0.61, y: 0.365}
   m_AnchoredPosition: {x: 0, y: -4.9535065}
   m_SizeDelta: {x: 0, y: 64.185}
   m_Pivot: {x: 0.5, y: 0.5}
@@ -5240,6 +5240,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ContinueGameController
   continueButton: {fileID: 2200000002}
+  loadSaveButton: {fileID: 278956751}
   gameProgressPrefab: {fileID: 8793866522150346966, guid: b6c04563513ca8f4386c9efc9f228e13, type: 3}
 --- !u!114 &8800000001
 MonoBehaviour:
