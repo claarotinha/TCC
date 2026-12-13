@@ -1,49 +1,42 @@
-
 using UnityEngine;
 
 public class GerenciarSaveUI : MonoBehaviour
 {
-    [Header("Painéis")]
-    [SerializeField] private GameObject painelGerenciar;
+    [Header("Painel de confirmação")]
     [SerializeField] private GameObject painelConfirmacao;
 
-    [Header("Sistema de Save Existente")]
+    [Header("Sistema de Save")]
     [SerializeField] private ContinueGameController continueController;
 
-    public void AbrirGerenciarProgresso()
-    {
-        painelGerenciar.SetActive(true);
-        painelConfirmacao.SetActive(false);
-    }
-
-    public void FecharGerenciarProgresso()
-    {
-        painelGerenciar.SetActive(false);
-        painelConfirmacao.SetActive(false);
-    }
-
+    // Chamado pelo BtnContinuar.
     public void AbrirConfirmacao()
     {
+        if (painelConfirmacao == null)
+        {
+            Debug.LogError("GerenciarSaveUI: PainelConfirmarExclusao não foi configurado!", this);
+            return;
+        }
+
         painelConfirmacao.SetActive(true);
     }
 
     public void CancelarExclusao()
     {
-        painelConfirmacao.SetActive(false);
+        if (painelConfirmacao != null)
+            painelConfirmacao.SetActive(false);
     }
 
     public void ConfirmarExclusao()
     {
         if (continueController == null)
         {
-            Debug.LogError("ContinueGameController não foi configurado!");
+            Debug.LogError("GerenciarSaveUI: ContinueGameController não foi configurado!", this);
             return;
         }
 
         continueController.ApagarSave();
 
-        painelConfirmacao.SetActive(false);
-        painelGerenciar.SetActive(false);
+        if (painelConfirmacao != null)
+            painelConfirmacao.SetActive(false);
     }
 }
-
