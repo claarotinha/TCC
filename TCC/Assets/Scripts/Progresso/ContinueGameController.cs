@@ -46,9 +46,11 @@ public class ContinueGameController : MonoBehaviour
         canContinue = available;
 
         continueButton.gameObject.SetActive(true);
-        continueButton.interactable = available && !loading;
+        continueButton.interactable = !loading;
 
-        AtualizarCorVisual(available && !loading);
+        // O botão abre o gerenciamento; a disponibilidade do save é
+        // verificada separadamente por ContinueGame().
+        AtualizarCorVisual(true);
     }
 
     private void Start()
