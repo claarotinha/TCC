@@ -171,15 +171,39 @@ public class GameProgressData
     public int pontosFinal;
     public bool finalComCarta;
 
-    // Cada ação é contada uma vez. As duas pistas continuam necessárias.
+    // Cada decisão narrativa é contada uma única vez.
+    // As pistas de destino e identidade são requisitos separados, não pontos.
     public void AvaliarFinal()
     {
-        pontosFinal = (curraisDestinoConfirmado ? 2 : 0) +
-            (curraisIdentidadeConfirmada ? 2 : 0) +
-            ((estradaConversouComRetirantes || estradaPerguntasAntonio != 0) ? 1 : 0) +
-            (curraisAjudouAtendimentoQuarto ? 1 : 0) +
-            (curraisEscolhaPosto == 1 ? 1 : 0) +
+        int pontosSeca =
+            secaFoodChoice == 1 ? -1 : // Comeu sozinha.
+            secaFoodChoice == 3 ? 1 : 0; // Dividiu com a irmã; Baleia vale zero.
+
+        // A primeira escolha silenciosa encerra a conversa como se Zefinha fingisse dormir.
+        int pontosFogueiraInicial = estradaPrimeiraEscolhaNoturna == 1 ? -3 : 0;
+
+        // A segunda escolha acontece depois da pergunta sobre a promessa.
+        int pontosFogueiraResposta =
+            estradaSegundaEscolhaNoturna == 1 ? 2 : // Eu prometo.
+            estradaSegundaEscolhaNoturna == 2 ? 1 : // Vai dar tudo certo.
+            estradaSegundaEscolhaNoturna == 3 ? -1 : 0; // Ficar em silêncio.
+
+        // Conversar com a mulher ou com Antônio vale +1 no total, sem acumular.
+        // Atravessar o encontro sem conversar vale -1.
+        int pontosGrupoEstrada = 0;
+        if (estradaEncontroConcluido)
+            pontosGrupoEstrada =
+                (estradaConversouComRetirantes || estradaPerguntasAntonio != 0) ? 1 : -1;
+
+        int pontosCurrais =
+            (curraisEscolhaPosto == 1 ? 1 : 0) + // Ajudar Raimundo no posto.
+            (curraisAjudouAtendimentoQuarto ? 1 : 0) + // Emprestar a cabaça.
             (curraisEscolhaFuneral == 1 ? 1 : curraisEscolhaFuneral == 2 ? -1 : 0);
+
+        pontosFinal = pontosSeca + pontosFogueiraInicial +
+            pontosFogueiraResposta + pontosGrupoEstrada + pontosCurrais;
+
+        // O final com carta exige as duas pistas e pelo menos quatro pontos de escolhas.
         finalComCarta = curraisDestinoConfirmado && curraisIdentidadeConfirmada && pontosFinal >= 4;
         finalAvaliado = true;
     }
