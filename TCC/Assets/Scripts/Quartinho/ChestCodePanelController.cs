@@ -25,7 +25,7 @@ public class ChestCodePanelController : MonoBehaviour
     [SerializeField] private Button confirmButton;
     [SerializeField] private Button cancelButton;
 
-    private const string CorrectCode = "10124";
+    private readonly int[] correctCode = { 4, 2, 4, 1, 10 };
     private readonly int[] digits = new int[5];
 
     private UnityEngine.Events.UnityAction[] upActions;
