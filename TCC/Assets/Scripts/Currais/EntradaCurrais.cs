@@ -92,7 +92,6 @@ public partial class EntradaCurrais : MonoBehaviour
         !GameSaveSystem.IsRestoring && GameProgress.Instance != null && GameProgress.Instance.Data != null;
     private bool pronto, ocupado, dialogando, aguardandoClique, menuAberto, encerrando;
     private bool pularSeparacao;
-    private bool permitirPularSeparacao;
 
 private int quadroBloqueado;
     private Quaternion rotacaoPai;
@@ -441,7 +440,7 @@ private int quadroBloqueado;
     private void Update()
     {
         // Esc pula a cutscene inicial sem remover as rotinas originais deste Update.
-        if (pronto && ocupado && permitirPularSeparacao && !encerrando && Input.GetKeyDown(KeyCode.Space))
+        if (pronto && ocupado && !encerrando && Dados.curraisEtapaEntrada == 0 && Input.GetKeyDown(KeyCode.Space))
         {
             pularSeparacao = true;
             return;
@@ -625,8 +624,6 @@ private int quadroBloqueado;
         finally
         {
             while (pilha.Count > 0) DescartarSequencia(pilha.Pop());
-            permitirPularSeparacao = false;
-            pularSeparacao = false;
             ocupado = false;
             if (!encerrando)
             {
@@ -694,9 +691,6 @@ private int quadroBloqueado;
 
     private IEnumerator Separar()
     {
-        // O atalho de Espaço fica restrito à cutscene de separação.
-        permitirPularSeparacao = true;
-        pularSeparacao = false;
         // A chegada é contada pelas imagens; os atores do cenário não encenam
         // novamente a escolta por baixo da cutscene.
         rua.SetActive(true); campo.SetActive(false);
@@ -731,8 +725,7 @@ private int quadroBloqueado;
         MostrarQuadroEntrada(11);
         yield return Dizer(new[] { Dados.estradaSegundaEscolhaNoturna == 1 ? promessa : semPromessa, respostaZefinha });
         yield return Dizer(depoisSeparacao);
-        // Desativa o atalho antes de iniciar a sequência de entrada e seus diálogos normais.
-        permitirPularSeparacao = false;
+        // O atalho só vale para a sequência inicial; diálogos das interações devem aguardar cliques.
         pularSeparacao = false;
         yield return Escurecer(1f);
         fundoPretoSeparacao.SetActive(false);
