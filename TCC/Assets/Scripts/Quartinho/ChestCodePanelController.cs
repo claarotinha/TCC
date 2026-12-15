@@ -155,9 +155,10 @@ public class ChestCodePanelController : MonoBehaviour
         if (!IsOpen || Unlocked)
             return;
 
-        // Depois de 9 vem 0. Antes de 0 vem 9.
+        // Os quatro primeiros seletores vão de 0 a 9; o último vai de 0 a 10.
         AudioManager.Play("cadeado", 0.65f);
-        digits[index] = (digits[index] + amount + 10) % 10;
+        int range = (index == 4 ? 11 : 10);
+        digits[index] = (digits[index] + amount + range) % range;
         digitTexts[index].text = digits[index].ToString();
 
         // Mantém o aviso de erro até os três segundos terminarem.
@@ -168,12 +169,18 @@ public class ChestCodePanelController : MonoBehaviour
         if (!IsOpen || Unlocked)
             return;
 
-        string enteredCode = "";
+        bool correct = true;
 
         for (int i = 0; i < 5; i++)
-            enteredCode += digits[i].ToString();
+        {
+            if (digits[i] != correctCode[i])
+            {
+                correct = false;
+                break;
+            }
+        }
 
-        if (enteredCode != CorrectCode)
+        if (!correct)
         {
             AudioManager.Play("senha", 0.75f);
             if (feedbackRoutine != null) StopCoroutine(feedbackRoutine);
