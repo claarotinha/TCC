@@ -17,16 +17,16 @@ public class ChestCodePanelController : MonoBehaviour
     [SerializeField] private TMP_Text feedbackText;
 
     [Header("Dígitos — preencher da esquerda para a direita")]
-    [SerializeField] private TMP_Text[] digitTexts = new TMP_Text[5];
-    [SerializeField] private Button[] upButtons = new Button[5];
-    [SerializeField] private Button[] downButtons = new Button[5];
+    [SerializeField] private TMP_Text[] digitTexts = new TMP_Text[4];
+    [SerializeField] private Button[] upButtons = new Button[4];
+    [SerializeField] private Button[] downButtons = new Button[4];
 
     [Header("Botões principais")]
     [SerializeField] private Button confirmButton;
     [SerializeField] private Button cancelButton;
 
-    private readonly int[] correctCode = { 4, 2, 4, 1, 10 };
-    private readonly int[] digits = new int[5];
+    private readonly int[] correctCode = { 4, 2, 10, 1 };
+    private readonly int[] digits = new int[4];
 
     private UnityEngine.Events.UnityAction[] upActions;
     private UnityEngine.Events.UnityAction[] downActions;
@@ -66,10 +66,10 @@ public class ChestCodePanelController : MonoBehaviour
         if (!configured)
             return;
 
-        upActions = new UnityEngine.Events.UnityAction[5];
-        downActions = new UnityEngine.Events.UnityAction[5];
+        upActions = new UnityEngine.Events.UnityAction[4];
+        downActions = new UnityEngine.Events.UnityAction[4];
 
-        for (int i = 0; i < 5; i++)
+        for (int i = 0; i < 4; i++)
         {
             int index = i;
 
@@ -92,19 +92,19 @@ public class ChestCodePanelController : MonoBehaviour
             feedbackText == null ||
             confirmButton == null ||
             cancelButton == null ||
-            digitTexts == null || digitTexts.Length != 5 ||
-            upButtons == null || upButtons.Length != 5 ||
-            downButtons == null || downButtons.Length != 5)
+            digitTexts == null || digitTexts.Length != 4 ||
+            upButtons == null || upButtons.Length != 4 ||
+            downButtons == null || downButtons.Length != 4)
         {
             Debug.LogError(
                 "ChestCodePanelController: preencha todos os campos. " +
-                "Cada lista de dígitos precisa ter exatamente 5 elementos.",
+                "Cada lista de dígitos precisa ter exatamente 4 elementos.",
                 this
             );
             return false;
         }
 
-        for (int i = 0; i < 5; i++)
+        for (int i = 0; i < 4; i++)
         {
             if (digitTexts[i] == null ||
                 upButtons[i] == null ||
@@ -141,7 +141,7 @@ public class ChestCodePanelController : MonoBehaviour
 
     private void ResetDigits()
     {
-        for (int i = 0; i < 5; i++)
+        for (int i = 0; i < 4; i++)
         {
             digits[i] = 0;
             digitTexts[i].text = "0";
@@ -155,13 +155,11 @@ public class ChestCodePanelController : MonoBehaviour
         if (!IsOpen || Unlocked)
             return;
 
-        // Os quatro primeiros seletores vão de 0 a 9; o último vai de 0 a 10.
+        // O terceiro seletor vai de 0 a 10; os demais vão de 0 a 9.
         AudioManager.Play("cadeado", 0.65f);
-        int range = (index == 4 ? 11 : 10);
+        int range = (index == 2 ? 11 : 10);
         digits[index] = (digits[index] + amount + range) % range;
         digitTexts[index].text = digits[index].ToString();
-
-        // Mantém o aviso de erro até os três segundos terminarem.
     }
 
     private void TryCode()
@@ -171,7 +169,7 @@ public class ChestCodePanelController : MonoBehaviour
 
         bool correct = true;
 
-        for (int i = 0; i < 5; i++)
+        for (int i = 0; i < 4; i++)
         {
             if (digits[i] != correctCode[i])
             {
@@ -231,7 +229,7 @@ public class ChestCodePanelController : MonoBehaviour
     {
         if (configured)
         {
-            for (int i = 0; i < 5; i++)
+            for (int i = 0; i < 4; i++)
             {
                 if (upButtons[i] != null)
                     upButtons[i].onClick.RemoveListener(upActions[i]);
